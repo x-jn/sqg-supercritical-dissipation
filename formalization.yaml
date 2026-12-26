@@ -20,7 +20,7 @@ sources:
     authors: ["Jianuo Xu"]
     type: original-proof
     id: https://hexagonmath.org/2612.08256
-    relationship: formalizes
+    relationship: other
     location: "Sections 1–16, as specified in Section 16 and THEOREMS.md"
     license: CC-BY-4.0
     note: >-
