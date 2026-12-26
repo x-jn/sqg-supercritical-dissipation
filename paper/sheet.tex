@@ -1,0 +1,139 @@
+% Copyright (c) 2026 Jianuo Xu. Licensed under CC BY 4.0.
+\section{A strict obstruction for affine profiles}\label{sec:profile}
+
+This section concerns the plane. Its conclusion is independent of
+the periodic estimates. Write $c=1/\beta$ and $p=c-1$.
+With $\tau=T-t$, $X=(x-x_c(t))/\tau^c$, the substitution
+$\theta(t,x)=\theta_*+\tau^p\Theta(X)$ gives the dilation term
+$-p\Theta+cX\cdot\nabla\Theta$ after division by $\tau^{p-1}$.
+If $x_c'=u(t,x_c)$, the transport uses the velocity difference
+$U(X)-U(0)$. Indeed $p-c=-1$ and $c\beta=1$.
+This calculation uses a constant $\theta_*$. Taking the value at the
+moving center instead adds $\tau^{1-p}\theta_*'(t)$ to the left,
+equal to $-\nu\Lambda^\beta\Theta(0)$ when the dissipation is
+defined there. In the class below both the scalar and the velocity
+vanish at the center and the fractional derivative vanishes there too.
+
+\subsection{Normalization}
+Consider a scalar and stream of the form
+\begin{equation}\label{eq:sheet-pair}
+ \Theta(x,y)=xyF(ye_1),\qquad \Psi(x,y)=xyG(ye_1),\qquad
+ U=J\nabla\Psi .
+\end{equation}
+Here $e_1$ is a unit vector in $\R^3$.
+The dependence on $x$ is affine and $F$ is radial. Such profiles
+can grow linearly in $x$ at fixed $y$. They serve as a test for
+one proposed local geometry. We impose a normalization since
+the unqualified convolution for the stream need not converge.
+
+Let $V(z,Y),H(z,Y)$ be continuous for $z\ge0$, $Y\in\R^3$,
+harmonic in the open half-space, and tend uniformly to zero
+as $z+|Y|\to\infty$. Assume
+\[
+ V(0,Y)=F(Y),\qquad H(0,Y)=G(Y),\qquad H_z=-V\quad(z>0).
+\]
+Assume $F,G\in C^1$, $V$ has a right vertical derivative at each
+boundary point, and $V$ is $C^1$ up to the boundary near $(0,0)$.
+These hypotheses hold, for example, for
+\[
+ H=\frac1{(1+z)^2+|Y|^2},\qquad V=2(1+z)H^2 .
+\]
+Harmonicity follows from the four-dimensional fundamental solution
+with pole $(-1,0)$. For the rest of the section assume $F\ge0$.
+Comparison gives $V\ge0$, and
+$H(z,Y)=\int_z^\infty V(s,Y)\dd s$. Uniqueness in the decaying
+class gives radial symmetry in $Y$ for $V$ and hence for $H$.
+
+The harmonic extension in the physical half-space is
+$P(z,x,y)=xyV(z,ye_1)$. In fact for any smooth radial $v$,
+$\partial_y^2(yv(ye_1))=y(\Delta_3v)(ye_1)$, including at $y=0$.
+The extension is unique among continuous extensions harmonic
+for $z>0$, bounded by $C|xy|$ and of size $o(|xy|)$ as
+$z+|y|\to\infty$ uniformly in $x$. To see this, let $W$ be a
+difference with zero boundary values. For $\eta>0$ choose $R$
+so that $|W|\le\eta|xy|$ outside $0\le z\le R$, $|y|\le R$.
+On each quadrant compare both signs of $W$ with
+\[
+ \eta|xy|+\epsilon(x^2+R^2-z^2)
+\]
+on this box truncated at $|x|=L$. The barrier is harmonic on each
+open quadrant, dominates on the axes and dominates at $|x|=L$
+for $\epsilon L\ge CR$. Let $L\to\infty$, $\epsilon\downarrow0$
+and then $\eta\downarrow0$.
+
+Define the physical stream and dissipation by integrating this extension,
+\begin{equation}\label{eq:poisson-sheet}
+ \Psi=\int_0^\infty P(z,\cdot)\dd z,\qquad
+ \Lambda^\beta\Theta=b_\beta\int_0^\infty
+      (\Theta-P(z,\cdot))\,\frac{\dd z}{z^{1+\beta}},
+ \qquad b_\beta=\frac{\beta}{\Gamma(1-\beta)} .
+\end{equation}
+Both integrals are absolutely convergent. The first follows from
+positivity of $V$ and the formula for $H$, and the second from the
+vertical derivative and boundedness at each fixed $(x,y)$. The
+normalization can be checked on a Poisson mode $e^{-rz}$ with
+$r>0$. Its integral is $r^{-1}$, and integration by parts gives
+$b_\beta\int_0^\infty (1-e^{-rz})z^{-1-\beta}\dd z=r^\beta$,
+also valid for $r=0$ in the second formula. For background on
+the Fourier and semigroup definitions see~\cite{Kwa}. Here
+\eqref{eq:poisson-sheet} specifies the extension convention for
+the growing profiles themselves.
+
+\subsection{A contact inequality}
+Write $D=Y\cdot\nabla_Y$ and
+$\mathcal D_\beta F=b_\beta\int_0^\infty(F-V(z,\cdot))z^{-1-\beta}\dd z$.
+For \eqref{eq:sheet-pair} the residual of the stationary equation is
+\begin{align}
+ \mathcal R(x,y)&=-p\Theta+c(x\Theta_x+y\Theta_y)
+                 +U\cdot\nabla\Theta+\nu\Lambda^\beta\Theta
+                 =xyE(ye_1),\label{eq:sheet-residual}\\
+ E&=(1+c)F+(c+G)DF-FDG+\nu\mathcal D_\beta F .\notag
+\end{align}
+Indeed the nonlinear term divided by $xy$ is
+$-(G+DG)F+G(F+DF)$. This cancellation is specific to the
+affine dependence on $x$.
+
+\begin{thm}\label{thm:sheet}
+Under these assumptions suppose $F$ is nonzero. Put
+$m=\max_{\R^3} F/(c+G)$. Then $m>0$, and at every maximizing point
+\begin{equation}\label{eq:sheet-gap}
+ \mathcal D_\beta F>m^\beta F,\qquad
+ \frac{E}{c+G}>(1+c+\nu m^\beta)m .
+\end{equation}
+There is a $y>0$ with
+$\mathcal R(1,y)>(cy+\Psi(1,y))(1+c+\nu m^\beta)m>0$.
+Consequently no nonzero member of this class is stationary in
+the backward similarity variables.
+\end{thm}
+
+\begin{proof}
+The denominator is at least $c$ and the quotient tends to zero
+at infinity. At a maximizing point $Y$, set $A=c+G(Y)$, so
+$F(Y)=mA$. Harmonic comparison with boundary values gives
+$V\le m(c+H)$ in the half-space. It follows that
+$z\mapsto e^{mz}(c+H(z,Y))$ is nondecreasing. Thus
+\[
+ B(z)=c+H(z,Y)-Ae^{-mz}\ge0,\qquad
+ B'(z)=F(Y)e^{-mz}-V(z,Y).
+\]
+At zero, $B=0$ and $B'=O(z)$ by the right derivative of $V$.
+At infinity $B\to c>0$. The multiplier computation and an integration
+by parts give
+\[
+ \mathcal D_\beta F(Y)-m^\beta F(Y)
+   =b_\beta\int_0^\infty B'(z)\frac{\dd z}{z^{1+\beta}}
+   =(1+\beta)b_\beta\int_0^\infty B(z)\frac{\dd z}{z^{2+\beta}}>0 .
+\]
+The first derivatives of $F/(c+G)$ vanish at the maximum, which
+cancels the two radial derivative terms in $E$. This proves
+\eqref{eq:sheet-gap}. By radial symmetry we can use $y=|Y|$ if
+$Y\ne0$. At $Y=0$ the bound on the vertical derivative in a
+neighborhood gives continuity of $\mathcal D_\beta F$ by dominated
+convergence, so strictness persists at a small positive radius.
+\end{proof}
+
+The maximum argument uses the vanishing derivative of a stationary
+ratio. In a time-dependent problem the derivative of the denominator
+also enters. Moreover an affine sheet on the whole plane with $F$
+nonzero has infinite energy. Exclusion here does not settle the
+behavior of general bounded SQG flows.

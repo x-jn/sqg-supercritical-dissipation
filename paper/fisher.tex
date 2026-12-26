@@ -1,0 +1,215 @@
+% Copyright (c) 2026 Jianuo Xu. Licensed under CC BY 4.0.
+\section{Compressive affine slopes}\label{sec:fisher}
+
+We now reverse the sign of the slope in Section~\ref{sec:profile}.
+This changes the sign of the nonlinear term in the amplitude equation.
+The ratio used there would have denominator $c-G$, which can vanish.
+A different argument also treats profiles that evolve in similarity time.
+
+\subsection{Equation and admissibility}
+Use $s=-\log(T-t)$, $r=y>0$ and $\xi=\log r$.
+Keep $c=1/\beta$ and $p=c-1$. We allow a transverse offset in
+each of the fields
+\begin{equation}\label{eq:negative-sheet}
+ \Theta=-xy f(s,\xi)+h(s,y),\qquad
+ \Psi=-xy g(s,\xi)+k(s,y).
+\end{equation}
+The slope in the fractional derivative is determined by the
+Poisson convention~\eqref{eq:poisson-sheet}. Write
+$V(z,\xi)$ for the radial value at radius $e^\xi$ and height $z$
+of the harmonic extension of the amplitude, suppressing $s$.
+Use $H(z,r)$ for the radial stream lift in the ordinary radius.
+Thus $V(0,\xi)=f(\xi)$, $H(0,r)=g(\log r)$ and
+$-H_z(z,r)=V(z,\log r)$. Write
+\[
+ J_z(\xi)=\frac{f(\xi)-V(z,\xi)}{z^{1+\beta}},\qquad
+ L f=b_\beta\int_0^\infty J_z\dd z .
+\]
+In the equation one may even use an arbitrary offset $d(s,y)$ in
+$-xy L f+d(s,y)$. An offset arising from an actual potential is
+a particular case. This flexibility includes a horizontal translation
+of the velocity and a spatial constant in the equation. The vertical
+velocity of the slope is $-yg$ and vanishes on the axis.
+
+Denote $\partial_\xi$ by a prime. Subtract the equation at $x=0$
+from that at $x=1$ at fixed $y>0$ and divide by $-y$. This gives
+\begin{equation}\label{eq:slope-res}
+ \partial_s f+(1+c)f+(c-g)f'+g'f+\nu L f=0 .
+\end{equation}
+Indeed $-\Psi_y=x(g+g')-k_y$ and
+$\Theta_y=-x(f+f')+h_y$. The term $-p\Theta$ and the dilation
+together give $(1+c)f+cf'$. Only first derivatives of $h$ and
+the $y$ derivative of $k$ have been used.
+
+
+Here are explicit sufficient regularity hypotheses. We use smooth
+radial lifts as above with $V>0$, and set
+\[
+ \mathcal I(f)=\int_\R\frac{|f'|^2}{f}\dd\xi
+   =\int_0^\infty r\,\frac{|\partial_r F|^2}{F}\dd r,\qquad
+ F(r)=f(\log r),\qquad
+ \ell_f(w)=2\frac{f'}{f}w'-\left(\frac{f'}{f}\right)^2w .
+\]
+The first equality on the right identifies the weight as $1/r$
+relative to three-dimensional radial volume, up to the surface area.
+All integrability requirements below are absolute.
+\begin{enumerate}
+\item The function $f$ tends to zero at $+\infty$.
+The function $g$ has finite limits at both ends and $|f'|^2/f$
+tends to zero at both ends. The function $e^{\xi/2}f(\xi)$ is Schwartz.
+For a constant $a$, the function
+\[
+ W(u,\varphi)=e^{-3u/2} r\,[H(z,r)-a],
+ \qquad r=e^u\cos\varphi,\quad z=e^u\sin\varphi ,
+\]
+is Schwartz in $u$ at each $0\le\varphi\le\pi/2$.
+The first two angular derivatives are locally dominated in $\varphi$
+by integrable functions of $u$, up to the endpoints.
+\item Set $A(z,\xi)=V_\xi^2/V$ and $B(z,\xi)=e^{-2\xi}A(z,\xi)$.
+For $z\ge0$, $A$ has a common integrable majorant in $\xi$.
+The first two $z$ derivatives of $A$ have such majorants locally
+at positive heights. At each positive height, $B$ and its first
+two $\xi$ derivatives are integrable in $\xi$.
+\item For fixed $\xi$, $J_z(\xi)$ is integrable in $z$.
+Its $\xi$ derivative is dominated locally in $\xi$ by an integrable
+function of $z$. Also $\ell_f(J_z)$ is integrable in $(z,\xi)$.
+For evolving profiles we assume smooth dependence on $s$, with
+$\ell_f(\partial_s f)$ dominated locally in $s$ by an integrable
+function of $\xi$.
+\end{enumerate}
+In particular these are conditions on the lifts, without a bound on
+the size of $g$ relative to $c$.
+
+
+\begin{thm}\label{thm:fisher}
+Let $0<\beta<1$ and $\nu>0$. Under these hypotheses any solution
+of \eqref{eq:slope-res} satisfies
+\begin{equation}\label{eq:fisher-decay}
+ \frac{d}{ds}\mathcal I(f)+(1+c)\mathcal I(f)
+    +2\int_\R f'g''\dd\xi+\nu\int_\R\ell_f(L f)\dd\xi=0 .
+\end{equation}
+Both integrals on the left are nonnegative and $\mathcal I(f)>0$.
+There is no stationary profile of this class. There is also no
+profile on $-\infty<s<0$ with
+$\liminf_{s\to-\infty}\mathcal I(f(s))<\infty$.
+\end{thm}
+
+\subsection{The transport pairing}
+We first prove the sign of the third term in
+\eqref{eq:fisher-decay}. The function $r(H-a)$ is harmonic in
+the $(r,z)$ quadrant by the radial equation in three dimensions.
+The logarithmic polar coordinates of $W$ give
+\begin{equation}\label{eq:sector}
+ W_{\varphi\varphi}+(\partial_u+3/2)^2W=0,\qquad
+ W_\varphi(u,0)=-e^{u/2}f(u),\qquad W(u,\pi/2)=0 .
+\end{equation}
+Take the unitary Fourier transform in $u$ with kernel
+$(2\pi)^{-1/2}e^{-i\eta u}$.
+Set $q=1/2+i\eta$ and $C(u)=e^{u/2}f(u)$.
+The ordinary differential equation in $\varphi$ gives
+\[
+ \wh W(\eta,0)=
+    \frac{\tan((q+1)\pi/2)}{q+1}\wh C(\eta) .
+\]
+The cosine in this quotient never vanishes.
+At the lower boundary $W(u,0)=e^{-u/2}(g(u)-a)$.
+Consequently $e^{-u/2}g''=(\partial_u+1/2)^2 W(u,0)$, while
+$e^{u/2}f'=(\partial_u-1/2)C$. The two weights cancel in the real
+pairing. By Plancherel,
+
+\begin{align}
+ \int_\R f'g''\dd\xi
+ &=\int_\R m(\eta)|\wh C(\eta)|^2\dd\eta,\nonumber\\
+ m(\eta)&=\Re\left(-q^3\frac{\tan((q+1)\pi/2)}{q+1}\right)
+ =\frac{\eta\sinh(\pi\eta)-\eta^4-\tfrac32\eta^2+\tfrac3{16}}
+             {(\tfrac94+\eta^2)\cosh(\pi\eta)} .
+ \label{eq:fisher-symbol}
+\end{align}
+Indeed the tangent equals $(-1+i\sinh(\pi\eta))/\cosh(\pi\eta)$.
+For $a_0=|\eta|$, monotonicity and the triple-angle formula give
+$\sinh(\pi a_0)\ge 3\sinh(a_0)+4\sinh^3(a_0)\ge 3a_0+4a_0^3$.
+Thus $m(\eta)>0$ for every real $\eta$.
+
+\subsection{The dissipation pairing}
+Let $D_0=\partial_z^2+e^{-2\xi}(\partial_\xi^2+\partial_\xi)$.
+Since $D_0 V=0$, the function $K=e^{-\xi}V_\xi$ satisfies
+$D_0 K=2e^{-2\xi}K$. Applying the quotient rule to $B=K^2/V$
+gives
+\begin{align*}
+ A_{zz}+B_{\xi\xi}+B_\xi
+ &= e^{2\xi}D_0 B\\
+ &=4 B+\frac{2e^{2\xi}}{V}\left(K_z-\frac{K}{V}V_z\right)^2
+      +\frac2V\left(K_\xi-\frac{K}{V}V_\xi\right)^2 .
+\end{align*}
+The last two radial derivative terms on the left integrate to
+zero. In fact a function on the line with both it and its derivative
+integrable vanishes at both ends. Thus $\int_\R A(z,\xi)\dd\xi$
+is convex for $z>0$, continuous at zero and bounded on the half-line.
+It is therefore nonincreasing.
+
+
+For any positive $w$ we have
+\[
+ \frac{(w')^2}w-\ell_f(w)=w\left(\frac{w'}w-\frac{f'}f\right)^2 .
+\]
+Apply this to $w=V(z,\cdot)$, use equality at $w=f$, integrate
+in $\xi$ and use the monotonicity just proved. This yields
+$\int_\R\ell_f(J_z)\dd\xi\ge0$ for almost every $z>0$.
+Differentiating under the height integral and using Fubini now
+gives the second sign in \eqref{eq:fisher-decay}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:fisher}]
+Apply $\ell_f$ to \eqref{eq:slope-res}. The two transport terms
+satisfy the pointwise identity
+\[
+ \ell_f((c-g)f'+g'f)
+   =\partial_\xi\left((c-g)\frac{|f'|^2}{f}\right)+2f'g'' .
+\]
+All other terms in the resulting equation are integrable, including
+the last pairing by \eqref{eq:fisher-symbol}. The flux in parentheses
+has limit zero at each end. This proves \eqref{eq:fisher-decay}.
+A positive function tending to zero at $+\infty$ cannot be constant,
+so $\mathcal I(f)>0$. It follows that $e^{(1+c)s}\mathcal I(f(s))$
+is positive and nonincreasing. It cannot tend to zero along a sequence
+$s_j\to-\infty$. This proves the two exclusions.
+\end{proof}
+
+\paragraph{Nonempty hypotheses.}
+The pole already used in Section~\ref{sec:profile} verifies the
+spatial hypotheses with $a=1$. Indeed put $R=e^\xi$, $b=1+z$
+and $D=b^2+R^2$. Then
+\[
+ V=2b D^{-2},\quad H(z,R)=D^{-1},\quad
+ A=32 b R^4 D^{-4},\qquad B=32 b R^2 D^{-4}.
+\]
+The indicated first and second derivatives of the densities
+are bounded by a constant times $e^{-|\xi|}$ uniformly for $b\ge1$,
+using $R^2/D,b^2/D\le1$. The same estimates on $V_\xi,V_{\xi z}$
+and the identity $f'/f=-4R^2/(1+R^2)$ give
+
+\[
+ |\ell_f(J_z)|\lesssim e^{-|\xi|}\min(1,z)z^{-1-\beta}.
+\]
+Here $V$ and $V_z$ themselves are bounded on $R\le1$ and
+$O(1/R)$ on $R\ge1$. These estimates also justify the local
+domination for $J_z$ and its derivative.
+Finally
+\[
+ W(u,\varphi)=-\cos\varphi\,
+   \frac{2e^{u/2}\sin\varphi+e^{3u/2}}
+        {1+2e^u\sin\varphi+e^{2u}} .
+\]
+On $\sin\varphi\ge-1/2$, the denominator dominates
+$(1+e^{2u})/2$. All $u$ derivatives and the first two angular
+derivatives decay as $O(e^{-|u|/2})$. The same radial decay holds
+for $e^{u/2}f(u)$ and each of its derivatives. At $x=y=1$, the
+scalar with zero offset is $-1/2$. Hence the class tested by the
+theorem contains explicit nonzero inputs.
+
+The affine assumption is essential in deriving the one-dimensional
+transport pairing. More generally the differentiated horizontal
+dependence may generate new terms of either sign. Moreover, a
+nonzero affine slope on the entire plane is incompatible with a
+bounded scalar. The calculation gives a restriction on a proposed
+local model and does not furnish a singular datum.
+

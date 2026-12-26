@@ -1,0 +1,112 @@
+\section{Global solutions with a large lowest eigenspace}\label{sec:global}
+
+We return to the square torus. For dyadic $N\ge1$ define
+\[
+ \Y_N(a)=\sum(\min(r,N)^5-1)^2|a_k|^2,\qquad
+ \D_N(a)=\sum r^\beta(\min(r,N)^5-1)^2|a_k|^2.
+\]
+The notation excludes the zero mode throughout. At $r=1$ these
+weights vanish. Let $M_0=\M(a(0))$ and $E_0^*=\mathcal E(a(0))$.
+
+\begin{thm}[Initial spectral criterion]\label{thm:global}
+Assume that $B>0$, $L\ge1$ satisfy
+\begin{align}
+ 65536\,\frac{120B}{2^\beta-1}&\le\nu,\qquad
+ 65536\cdot10\sqrt{M_0}\le\nu L^\beta,\label{eq:small}\\
+ 8L^4 E_0^*&\le B^2 L^{2\beta},\label{eq:excess}\\
+ \Y_N(a(0))&<B^2N^{6+2\beta}\qquad\text{for every dyadic }N\ge1.
+ \label{eq:envelope}
+\end{align}
+Then the unique smooth solution exists for all time. The non-strict
+version of \eqref{eq:envelope} holds at every time and the $H^5$ norm
+is uniformly bounded by a constant allowed to depend on the datum.
+\end{thm}
+
+\begin{proof}
+First suppose the non-strict envelope holds at a fixed time.
+For a dyadic $R\ge2$ and $\max(1,R/2)<r\le R$, we have $r\ge\sqrt2$,
+so
+\[
+ \frac{r}{r^5-1}\le \tfrac54 r^{-4}\le20R^{-4}.
+\]
+There are at most $9R^2$ modes in the shell. Cauchy--Schwarz bounds
+their contribution to $g_N$ by $60 B R^\beta$ when $R\le N$.
+The four unit modes contribute at most $2\sqrt{M_0}$. Hence
+\begin{equation}\label{eq:g5}
+ g_N\le2\sqrt{M_0}+\frac{120 B}{2^\beta-1}N^\beta
+ \quad\text{for dyadic }N\ge1 .
+\end{equation}
+
+On every closed regular time interval the rapid decay is uniform,
+so $\Y_N$ is bounded there independently of $N$. Only finitely many
+thresholds can be reached on that interval. At a first contact with
+any threshold, all non-strict bounds hold and \eqref{eq:g5} applies.
+Since $1-1/r\ge1/4$ for $r>1$, the excess balance gives
+\[
+ \Y_N(t)\le4N^{10} E_0^*\le\tfrac12 B^2N^{6+2\beta}
+ \qquad (N\le L)
+\]
+by \eqref{eq:excess} and $4-2\beta>0$. Thus the touching cutoff
+$N$ exceeds $L$, in particular $N\ge2$.
+At contact, $\Y_{N/2}\le2^{-6-2\beta}\Y_N$ and
+\[
+ \D_N\ge(N/2)^\beta(\Y_N-\Y_{N/2})
+       \ge \tfrac{63}{128}N^\beta\Y_N .
+\]
+Using \eqref{eq:flux5}, \eqref{eq:g5} and \eqref{eq:small} yields
+\[
+ \Y_N'\le4096\,g_N\Y_N-2\nu\D_N
+ \le \left(\frac18-\frac{63}{64}\right)\nu N^\beta\Y_N<0 .
+\]
+This contradicts first contact from below. The argument applies
+before any proposed violation, hence on the entire smooth interval.
+
+Finally for $r\ge L$ we can round up in \eqref{eq:g5} and obtain
+$g_r\le 4\nu r^\beta/65536$. The high-frequency term on the right of
+\eqref{eq:high} at $m=5$ is thus absorbed by $\nu D_5$.
+The remaining low sum is uniformly bounded by a constant depending
+on $L$ and $M_0$. Hence $E_5'+\nu E_5\le C$ since $D_5\ge E_5$.
+This proves both the asserted uniform bound and continuation.
+\end{proof}
+
+\begin{rem}\label{rem:equiv}
+Up to absolute factors the cap condition controls the critical
+$B^s_{2,\infty}$ norm off the unit shell. Indeed a bound on
+$\Y_N/N^{6+2\beta}$ bounds
+$R^{2s}\sum_{R/2<r\le R,\,r>1}|a_k|^2$ by taking $N=R$.
+Conversely, given a bound $P^2$ on these shell quantities,
+sum $P^2 R^{10-2s}$ over $R\le N$ and
+$P^2 N^{10}R^{-2s}$ over $R>N$. Both geometric sums are bounded
+by a constant times $P^2 N^{6+2\beta}$. The additional low-frequency
+condition \eqref{eq:excess} is essential to the proof given above.
+\end{rem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:large}]
+Fix $B>0$ sufficiently small for the first part of \eqref{eq:small}
+and choose $m>M$. For dyadic $n\ge2$ and a finite set $\mathcal P$
+of dyadic integers $p\ge n$ containing $n$, take
+\begin{equation}\label{eq:example}
+ \theta_0(x,y)=2m\cos x+\frac B4\sum_{p\in\mathcal P} p^{-s}\cos(py).
+\end{equation}
+The two coefficients at $(0,\pm p)$ are both $B p^{-s}/8$.
+Thus $2m^2<M_0\le 2m^2+B^2$ and
+$E_0^*\le(B^2/32)n^{-2s}/(1-2^{-2s})$.
+Choose $L$ large enough for \eqref{eq:small} with the displayed
+upper bound for $M_0$, then $n$ large enough for \eqref{eq:excess}.
+Neither choice depends on $R,H$. The envelope follows from
+\[
+ \Y_N\le\frac{B^2}{32}
+ \left(\frac{N^{10-2s}}{1-2^{-(10-2s)}}+
+       \frac{N^{10-2s}}{2^{2s}-1}\right)
+ < B^2 N^{6+2\beta}.
+\]
+Each selected $p>R$ contributes exactly $B^2/32$ to the prescribed
+tail. Include enough of them to exceed $H^2$.
+At the absent mode $(1,n)$ the two ordered inputs give
+\[
+ \dot a_{(1,n)}(0)=(n-1)m B n^{-s}/8>0 .
+\]
+The right derivative implies nonvanishing for all sufficiently
+small positive times. The other asserted inequalities follow directly
+from \eqref{eq:example}. Apply Theorem~\ref{thm:global}.
+\end{proof}

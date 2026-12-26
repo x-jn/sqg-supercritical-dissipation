@@ -1,0 +1,155 @@
+\section{From a single observation to the endpoint}\label{sec:persist}
+
+\subsection{A necessary amount of truncated mass}
+The first step uses only $Y_N$ and the inequality $U_N\le Y_N$.
+It gives information in a time interval separated from $T$.
+
+\begin{lem}\label{lem:one}
+For suitable $K\ge1$, $b>0$, a finite first singularity implies
+\begin{equation}\label{eq:one}
+ K\le \nu N^\beta(T-u)\le2K
+ \quad\Longrightarrow\quad Y_N(a(u))>\tfrac12 b N^e
+\end{equation}
+for $0\le u<T$ and dyadic $N\ge1$.
+\end{lem}
+\begin{proof}
+Write $C=1024 C_\gamma$. Choose $C_1>0$ and $K$ so that
+\begin{equation}\label{eq:K}
+ (1-2^{-e})C_1>2s\log 2,\qquad
+ K>C_1/(1-2^{-\beta}).
+\end{equation}
+Take $b$ small enough for
+\begin{equation}\label{eq:b}
+ 2KC\sqrt b<\nu\log2,\quad
+ 2^{\rho+\gamma/2} C\sqrt b\le\nu(1-2^{-e}),\quad
+ 2^\beta C_5 C_\gamma\sqrt b\le\nu ,
+\end{equation}
+where $C_5=2^{12}$ is the constant from \eqref{eq:high}.
+
+Suppose $Y_N(u)\le bN^e/2$ at a time in \eqref{eq:one}.
+As long as $Y_N\le bN^e$, we have
+$Y_N'\le C\sqrt b N^\beta Y_N$ by \eqref{eq:flux} and
+\eqref{eq:gradient}. The first inequality in \eqref{eq:b}
+prevents a first contact with $bN^e$ before $T$.
+
+Suppose inductively $Y_R\le b R^e$ on $[u_R,T)$.
+There $Y_{2R}\le2^\gamma Y_R$, and
+\[
+ D_{2R}^*\ge R^\beta(Y_{2R}-Y_R).
+\]
+This follows by equality of the weights below $R$ and their ordering
+above $R$. Whenever $Y_{2R}\ge b(2R)^e$, the second inequality
+in \eqref{eq:b} gives
+\[
+ Y_{2R}'\le -\nu(1-2^{-e})R^\beta Y_{2R}.
+\]
+Its starting ratio to the threshold is at most $2^{\gamma-e}=2^{2s}$.
+By \eqref{eq:K}, the bound $Y_{2R}\le b(2R)^e$ holds from
+$u_{2R}=u_R+C_1/(\nu R^\beta)$ onward. At equality the derivative
+is strictly negative. All these times lie below
+\[
+ u_\infty=u+\frac{C_1}{\nu N^\beta(1-2^{-\beta})}<T .
+\]
+Thus on $[u_\infty,T)$, rounding up to the next dyadic cutoff gives
+$g_r\le 2^\beta C_\gamma\sqrt b\,r^\beta$ for $r\ge N$.
+For $r<N$ the initial mass gives a uniform bound depending on $N$.
+Use \eqref{eq:high} with $m=5$ and absorb the high frequencies by
+\eqref{eq:b}. Gronwall's inequality bounds $E_5$ up to $T$,
+contrary to the continuation argument.
+\end{proof}
+
+\subsection{Smoothing with only a bound on the truncated Hamiltonian}
+Fix a target $N$ and for $1\le M\le N$ put
+\begin{equation}\label{eq:rates}
+ \omega_M=M^\rho N^{e/2},\quad A_M=\nu\omega_M,\quad
+ \omega_N=N^\beta,\quad B=\eps N^e .
+\end{equation}
+In particular $\omega_M\ge M^\beta$. Choose $\eps>0$ so that
+$C\sqrt\eps\le\nu$. On any interval where $U_M\le B$ the flux rates
+in Lemma~\ref{lem:order} are bounded by $A_M$.
+
+\begin{lem}\label{lem:smooth}
+On such an interval $[v,v+h/A_M]$ with $h>0$ one has
+\begin{equation}\label{eq:smoothing}
+ Y_M(v+h/A_M)
+ \le C_h\frac{B}{M}\omega_M^{1/\beta},\qquad
+ C_h=e^{3h}(2\beta h)^{-1/\beta}.
+\end{equation}
+\end{lem}
+\begin{proof}
+For the probability weighted by $w_M|a_k|^2$, Jensen's inequality
+for $x^{-\beta}$ applied to $1/\max(r,M)$ yields
+\[
+ D_M^*/Y_M\ge (Y_M/Z_M)^\beta-M^\beta.
+\]
+Indeed $\max(r,M)^\beta\le r^\beta+M^\beta$. Thus
+\[
+ Y_M'\le3A_M Y_M-2\nu(M/B)^\beta Y_M^{1+\beta}.
+\]
+Multiply the inequality for $Y_M^{-\beta}$ by
+$\exp(3\beta A_M(t-v))$ and integrate. Discarding the nonnegative
+initial contribution gives \eqref{eq:smoothing}.
+\end{proof}
+
+\subsection{A last crossing at each cutoff}
+Increase $K$ in \eqref{eq:K} if needed so that
+$2K(1-2^{-\rho})\ge1$ and adjust $b$ by \eqref{eq:b}.
+Decrease $\eps$ so that $C_1^{\rm sm}\eps<b/2$, where
+$C_1^{\rm sm}$ denotes $C_h$ of \eqref{eq:smoothing} at $h=1$.
+Take $t$ as in Theorem~\ref{thm:floor}, with $t<T$, and let
+\begin{equation}\label{eq:windows}
+ J_M=[t-2K/A_M,t].
+\end{equation}
+Since $e>0$, we can require $N$ so large that
+$2K/A_1\le T/2$ and $\M(a(0))\le B$. These conditions are
+independent of $t$.
+
+Suppose $U_N(t)<B/Q$ with $Q>1$ to be fixed. The same strict
+inequality holds at $t$ for every $M\le N$. We claim by induction
+over dyadic $M\le N$ that $U_M\le B$ throughout $J_M$.
+This holds for $M=1$ by the mass bound. If it fails at $M=2P$,
+let $v$ be the last point of $J_M$ with $U_M(v)=B$.
+Then $U_M\le B$ on $[v,t]$. Since $A_M=2^\rho A_P$,
+$[v-1/A_P,v]\subset J_P$. Lemma~\ref{lem:smooth} at $P$ gives
+\[
+ Y_M(v)\le 2^\gamma Y_P(v)
+ \le 2^{\gamma+1} C_1^{\rm sm}\,\omega_M^{1/\beta} Z_M(v).
+\]
+Set $C_*=2^{\gamma+1}C_1^{\rm sm}$. Lemma~\ref{lem:order}
+on $[v,t]$ implies
+\[
+ q_M\le C_*\omega_M^{1/\beta}e^{4K},\qquad
+ Z_M(t)\ge Z_M(v)\exp\big(-2K(1+2C_*^\beta e^{4K\beta})\big).
+\]
+Taking $Q$ to be the reciprocal of this exponential contradicts
+$U_M(t)<B/Q$. The induction is complete.
+
+Finally put $u=t-K/A_N$. The interval $[u-1/A_N,u]$ lies in
+$J_N$. By \eqref{eq:smoothing},
+$Y_N(u)\le C_1^{\rm sm} B<bN^e/2$, whereas
+$K\le\nu N^\beta(T-u)\le2K$. This contradicts Lemma~\ref{lem:one}.
+We obtain \eqref{eq:main} with $c=\eps/Q$ for regular times.
+Passing to $T$ at each fixed cutoff proves the same inequality
+on the weak trace by Section~\ref{sec:eq}.
+
+\subsection{Explicit constants for the cubic cutoff}
+For $3/4\le\beta\le1$ and $\gamma=3$ we have
+$\rho=1/2$, $e\ge1/2$. Take $C_\gamma=64$, $C_1=32$,
+$K=256$, $b=(\nu/2^{32})^2$ and $\eps=b/128$.
+Direct substitution gives \eqref{eq:K} and \eqref{eq:b}, using
+$2^e,2^\beta\ge4/3$. To obtain exactly \eqref{eq:constants}
+use the following version of Lemma~\ref{lem:smooth} with $h=1$.
+Put $R_M=(4\omega_M)^{1/\beta}$. On an interval starting at $v$
+with $U_M\le B$, set $x=A_M(t-v)\in[0,1]$. Then
+\[
+ x^2Y_M(t)\le 2R_M B/M.
+\]
+At a first contact $x>0$ set $L=R_M/x^2$.
+We have $L\ge M$, $Y_M\ge2LZ_M$ and $L^\beta\ge4\omega_M/x$.
+By \eqref{eq:split} the derivative of $x^2Y_M$ is at most
+$(2A_M/x+A_M-\nu L^\beta)x^2Y_M<0$, a contradiction.
+At a last crossing in the induction this gives
+$q_M(v)\le32R_M$. Hence $q_M^\beta$ on the remaining interval is
+at most $128\omega_M \exp(1024)$, and one may take
+$Q=\exp(512+131072\exp(1024))$. In the final step $R_N\le16N$,
+so $Y_N(u)\le32 B<bN^e/2$. This proves the stated constants.

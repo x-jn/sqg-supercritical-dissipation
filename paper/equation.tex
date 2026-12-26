@@ -1,0 +1,146 @@
+\section{Classical solutions and normalization}\label{sec:eq}
+
+Our Fourier convention is
+\[
+ a_k=\frac1{(2\pi)^2}\int_{[0,2\pi]^2}\theta(x)e^{-ik\cdot x}\dd x,
+ \qquad \theta(x)=\sum_k a_k e^{ik\cdot x}.
+\]
+The velocity multiplier is $iJk/|k|$. With $p\wedge q=p_1q_2-p_2q_1$
+the equations for the coefficients are
+\begin{equation}\label{eq:ode}
+ \dot a_k=B_k(a,a)-\nu |k|^\beta a_k,\qquad
+ B_k(a,b)=\sum_{p+q=k}\frac{p\wedge q}{|p|}a_p b_q .
+\end{equation}
+Terms with $p=0$ are taken as zero. In particular $B_0=0$.
+Integration by parts gives rapid decay of the coefficients,
+uniformly on closed intervals of smooth existence. Conversely,
+such uniform decay, the conjugacy $a_{-k}=\overline{a_k}$, the
+zero mean and \eqref{eq:ode} give a smooth real solution.
+Indeed the convolution is absolutely summable with every polynomial
+weight, by $|p\wedge q|\le |p||q|$ and
+$1+|p+q|\le(1+|p|)(1+|q|)$. The right hand side has uniform rapid
+decay. Repeated differentiation of the bilinear formula gives the
+same conclusion for every time derivative. Termwise synthesis is
+therefore valid, including at a closed endpoint with one-sided
+time derivatives. Fourier inversion identifies the two paths.
+
+\subsection{Local existence and continuation}
+We recall the estimates to specify exactly which breakdown is being tested.
+Let $P_n$ project onto the integer box $|k_1|,|k_2|\le n$ and
+project \eqref{eq:ode} onto that box, with initial data $P_n\theta_0$.
+This finite system preserves reality and mean zero. Incompressibility
+gives the mass identity below, hence each finite system exists globally.
+Write
+\[
+ E_m(a)=\sum r^{2m}|a_k|^2,\qquad
+ D_m(a)=\sum r^{2m+\beta}|a_k|^2,\qquad
+ g_R(a)=\sum_{0<r\le R}r|a_k|.
+\]
+For integers $m\ge1$ the commutator estimate
+\begin{equation}\label{eq:high}
+ E_m'+2\nu D_m\le C_m\sum_k g_{|k|}(a)\,r^{2m}|a_k|^2
+\end{equation}
+follows from Lemma~\ref{lem:triad} below. It is valid also in
+a projected system since the sum is over triples in the box.
+Cauchy--Schwarz gives $g_\infty\le C E_3^{1/2}$.
+The inequality $E_3'\le C E_3^{3/2}$ yields a common interval
+with $E_3$ bounded in terms of its initial value. On this same
+interval Gronwall's inequality bounds every $E_m$.
+
+Equation~\eqref{eq:ode} bounds the time derivative of each fixed
+coefficient uniformly in $n$. Diagonal compactness gives convergence
+of a subsequence uniformly in time for each mode. The higher energy
+bounds give uniformly summable tails in every weighted $\ell^1$
+norm, so the integrated mode equations pass to the limit.
+For two smooth solutions the difference $w$ obeys
+\[
+ \tfrac12\partial_t\norm{w}_2^2
+ \le \norm{\nabla\widetilde\theta}_{\infty}\norm{w}_2^2
+\]
+by testing the equation for $\theta-\widetilde\theta$ and using the
+$L^2$ bound for the velocity operator. This proves uniqueness.
+Gluing the local solutions now gives the asserted maximal solution.
+If $T$ is finite, even a bounded sequence of $E_5$ values at times
+increasing to $T$ would start uniform local intervals extending
+past $T$. Thus $E_5(a(t))\to\infty$. This proof also shows why
+a bound on a weaker norm must be connected to the continuation
+estimate before it can rule out a first failure.
+
+\subsection{Two balances and the trace}
+Use the notation
+\[
+ \M(a)=\sum |a_k|^2,\qquad
+ \mathcal H(a)=\sum r^{-1}|a_k|^2,\qquad
+ \mathcal E(a)=\M(a)-\mathcal H(a).
+\]
+Testing by $\theta$ and $\Lambda^{-1}\theta$ gives
+\begin{align}
+ \M'&=-2\nu\sum r^\beta|a_k|^2, &
+ \mathcal H'&=-2\nu\sum r^{\beta-1}|a_k|^2. \label{eq:balances}
+\end{align}
+For the second equality use $u\cdot\nabla\Lambda^{-1}\theta=0$.
+Since $r\ge1$, the excess $\mathcal E$ is nonnegative and
+nonincreasing, and $\M(t)\le e^{-2\nu t}\M(0)$.
+The scalar satisfies $\norm{\theta(t)}_\infty\le\norm{\theta_0}_\infty$.
+For instance,
+\[
+ \Lambda^\beta f=C_\beta\int_0^\infty
+             (f-e^{v\Delta}f)\,\frac{\dd v}{v^{1+\beta/2}},
+ \qquad C_\beta^{-1}=\int_0^\infty(1-e^{-v})\,\frac{\dd v}{v^{1+\beta/2}} .
+\]
+This equality follows on each mode by a change of variables and
+then by absolute convergence for smooth $f$. At a spatial maximum
+the integrand is nonnegative by positivity and normalization of the
+periodized Gaussian. Apply the maximum argument to $\pm\theta-\eps t$
+and send $\eps$ to zero.
+
+If $T<\infty$, the inequality $|B_k|\le |k|\M(0)$ follows from
+$p\wedge q=p\wedge k$ and Cauchy--Schwarz. Each coefficient therefore
+has a limit. Fatou's lemma and approximation by finite sums give
+weak $L^2$ convergence to a trace $\theta_T$ with mass at most $\M(0)$.
+The same limit is weak star in $L^\infty$ by the uniform scalar bound
+and density. Every bounded diagonal weight tending to zero at
+infinite frequency gives convergence of its quadratic form, since
+the neglected tail is bounded by the supremum of the weight there
+times the mass. This applies to $U_N$ for each fixed $N$ and gives
+strong convergence in $\dot H^{-1/2}$. It does not justify passing
+to the limit in the mass.
+
+\subsection{Scaling and the cost of compression}\label{sec:scaling}
+If $\theta$ solves the equation with coefficient one, then
+$\nu\theta(\nu t,x)$ solves it with coefficient $\nu$.
+Both sides scale by $\nu^2$. The inverse transformation sends any
+longer solution back to a longer solution with coefficient one, so
+the maximal lifetime changes from $T$ to $T/\nu$. At fixed
+coefficient the plane scaling is
+\[
+ \theta_\lambda(t,x)=\lambda^{\beta-1}\theta(\lambda^\beta t,\lambda x).
+\]
+On the square torus positive integer $\lambda$ gives a periodic
+solution, as follows by applying the multipliers to the dilated
+lattice. We do not use arbitrary real dilations as maps of this torus.
+
+To see why a large inviscid stretching factor alone is insufficient,
+consider a planar affine incompressible drift $M(t)x$. Let $F'=MF$,
+$F(0)=I$, and measure the amplification of $e_1$ by $g(t)=|F(t)e_1|$.
+An initial wave with covector $e_2/w$ evolves with covector
+$F^{-T}e_2/w$ of length $g(t)/w$, by $\det F=1$. Its amplitude is
+multiplied by
+\begin{equation}\label{eq:exposure}
+ \exp\left(-\nu\int_0^T (g(t)/w)^\beta\dd t\right).
+\end{equation}
+This follows by substitution in the drift-diffusion equation.
+If $(\log g)'\le C m$ throughout $[T-D,T]$ with $m,D>0$, and
+$d=w/g(T)$, then the positive exposure in \eqref{eq:exposure} is at least
+\[
+ \frac{\nu d^{-\beta}}{\beta C m}(1-e^{-\beta C mD}).
+\]
+For example, $w=\exp(-\sqrt{\ell})$, $\log g(T)\ge c_0\ell$,
+$\log m=o(\ell)$, and $\liminf mD>0$ force the exposure to diverge
+for every fixed $\beta>0$. These scales are motivated by the strip
+construction of~\cite[Sections 1.2 and 2]{Sil}. The calculation
+concerns the affine problem. It imposes no bound on the amount
+of a new mode that can be generated by the nonlinear equation.
+At width $d$ and scalar amplitude $A$ the ratio of the strain
+scale $A/d$ to diffusion $\nu d^{-\beta}$ is $Ad^{\beta-1}/\nu$.
+Rescaling time alone cannot set the diffusion coefficient to zero.

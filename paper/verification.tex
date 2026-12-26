@@ -1,0 +1,119 @@
+\section{Scope of the formalization}\label{sec:formal}
+
+The main Lean~4 statements concern the square torus. The independent
+specification in \code{Spec.lean} imports only Mathlib. It uses real
+periodic functions, Fourier integrals and a pointwise equation on
+closed time intervals. The predicate \code{firstFailure} requires
+smooth existence up to every earlier time and excludes \emph{every}
+smooth solution with those data through the endpoint. The proofs
+connect this definition to the coefficient evolution and prove
+local existence and uniqueness.
+
+Here are the entry points in \code{Solution.lean}, with the
+namespace \code{PeriodicSQG} omitted.
+\begin{itemize}
+\item \code{alternative} gives the lifespan alternative, the cubic
+estimate in Theorem~\ref{thm:floor} with a uniform positive constant
+for $3/4\le\beta\le1$, the rates in Proposition~\ref{prop:rates}
+and failure of summability on the trace.
+\item \code{allPowers} gives the choice $\gamma=4-\beta$ for
+$0<\beta\le1$, both rates with positive constants and the weighted
+terminal and independent-limit assertions for $q=2$.
+\item \code{logarithmic} gives \eqref{eq:logfloor} for
+$\alpha=7$ by \eqref{eq:max-ladder}. It proves convergence of
+the series with the equivalent weight
+$(16+2\max\{0,\log(N/r)\})^{10}\min(r,N)^5/r$ for $r>0$.
+\item \code{adaptive} proves both estimates of
+Theorem~\ref{thm:ladder}. Its linear weights $16+i$ differ from
+$1+i$ by a factor between one and sixteen. The real powers $q>3$
+use the same radial weight as above with ten replaced by $q$.
+The cutoff threshold is common to all $q$. The proof bounds
+finite weighted sums of adjacent differences at each contact
+instead of integrating running suprema.
+\item \code{shells} proves the extension to all finite $q>0$ in
+Corollary~\ref{cor:growth}, including the same trace for all $q$.
+\item \code{stability} proves global existence and uniqueness
+under the hypotheses of Theorem~\ref{thm:global}.
+The envelope and uniform fifth-order bound occur in the
+coefficient theorem \code{DSQG.Endpoint.global\_of\_critical}.
+\item \code{largeData} gives the data, fixed parameters, large
+Fourier tail and generation of a new mode in
+Theorem~\ref{thm:large}. The constructed witness has
+finite Fourier support. The public conclusion does not require
+this additional property.
+\item \code{oscillatory} and \code{fastTransfer} give both parts of
+Corollary~\ref{cor:two-fast}. These statements refer to the
+compressed profiles as functions of physical position. The second
+one includes all three initial Fourier coefficients, global
+existence and the strict lower bound at sufficiently small positive times.
+\item \code{oddComparison} proves Proposition~\ref{prop:odd}
+for the physical scalar and its Fourier velocity. It includes
+persistence of oddness, arbitrary real $\sigma$ and one-sided
+endpoint derivatives.
+\item \code{directedTransfer} proves both directions of
+Theorem~\ref{thm:net} with the inhomogeneous cubic weight.
+The signed sums converge absolutely. The receding disk and the
+primitive estimate are in \code{DSQG.Directed}.
+\item \code{transientTransfer} proves Proposition~\ref{prop:net-example},
+including the open interval of positive times.
+\item \code{shearStability} proves Theorem~\ref{thm:shear-explicit}
+for the maximum weight at $m=3$. The statement includes summability
+of both initial energies and of the weighted energy at each
+nonnegative time.
+\item \code{shearWaves} proves Corollary~\ref{cor:shear-waves}.
+See also \code{DSQG.Shear.waves\_separation} for the subsequent inequality.
+\item \code{shearRise} proves Proposition~\ref{prop:shear-rise},
+including global smoothness and strict increase for all sufficiently
+small positive times.
+\end{itemize}
+Theorem~\ref{thm:transport-rate}, the general-$m$ estimate of
+Theorem~\ref{thm:shear-stable}, the moving band in
+Theorem~\ref{thm:shear-growth} and Corollary~\ref{cor:net-large}
+are analytic arguments outside these formal statements.
+The coefficient theorem
+\code{DSQG.Anisotropic.global\_of\_prepared} proves
+Proposition~\ref{prop:short} with strict smallness on each finite
+sum. The larger class in Theorem~\ref{thm:moving}, including the
+coordinate change and the perturbation argument, is proved only
+in the article.
+
+The coefficient theorem \code{DSQG.Power.cover\_window} gives
+the weighted count in Proposition~\ref{prop:cover}.
+In the formal statements divergence at the terminal time is expressed by failure of
+summability, since Lean assigns a default value to a sum when
+convergence fails. At regular times the necessary summability
+follows from rapid decay.
+
+The analytic proofs allow arbitrary $2s<\gamma<4$.
+Only the specified choices are covered by the formal results here.
+The transfer of the spectral estimates to the plane, the imposed
+affine drift calculation and Proposition~\ref{prop:jump} are
+analytic arguments. The plane profile theorem has a separate Lean
+proof in the namespace \code{DSQG.Profile.Sheet}. Its entries are
+\code{Extension.fractional\_gain}, \code{Extension.physical\_threshold}
+and \code{physical\_sheet\_exclusion}. They use the extension
+conditions stated in Section~\ref{sec:profile}.
+
+The namespace \code{DSQG.Fisher} treats Section~\ref{sec:fisher}.
+The formal hypotheses specify the harmonic problem in logarithmic
+coordinates, including its differentiated equation, two-sided
+angular regularity near the closed sector, and the integrability
+conditions. They allow differentiation in similarity time with a
+locally integrable majorant in the radial variable.
+The results \code{physical\_exclusion}, \code{scaled\_antitone}
+and \code{no\_bounded\_ancient} prove the stationary obstruction,
+monotonicity and the time-dependent obstruction, respectively.
+The example \code{Pole.admissible} checks all the spatial hypotheses
+at a nonzero input. The periodic proofs are
+independent of the plane models. Neither possible outcome of the
+general regularity problem has been proved here.
+
+\section*{Attribution and verification}
+The comparison in Section~\ref{sec:scaling} draws on
+the inviscid works~\cite{Sil,Xu}, with source revisions listed below.
+The project includes version locks, a theorem map and local checks.
+OpenAI Codex and parallel AI agents contributed substantially to the
+research, proofs, writing, Lean code and verification. No independent
+human review or external certification is claimed. The original text
+and code are licensed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+Third-party materials retain their licenses.

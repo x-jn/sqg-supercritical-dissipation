@@ -1,0 +1,119 @@
+\section{Transfer among three frequencies}\label{sec:transfer}
+
+For a radial weight $W$ of at most polynomial growth write
+\[
+ E[W]=\sum W(r)|a_k|^2,\qquad
+ F[W]=\Re\sum W(r)\overline{a_k} B_k(a,a).
+\]
+The nonlinear part of $E[W]'$ is $2F[W]$. We use two weights
+\begin{equation}\label{eq:pair}
+ w_N(r)=\min(r,N)^\gamma,\qquad
+ v_N(r)=w_N(r)/\max(r,N).
+\end{equation}
+Let $Y_N=E[w_N]$, $Z_N=E[v_N]$, $D_N^*=E[r^\beta w_N]$ and
+$G_N=E[r^\beta v_N]$. In particular $U_N=NZ_N\le Y_N$, and
+$U_N$ is nondecreasing in $N$ at each fixed field.
+
+\begin{lem}\label{lem:triad}
+For $N\ge1$, $1\le\gamma\le5$ and $W=w_N,v_N$,
+\begin{equation}\label{eq:flux}
+ |2F[W]|\le 1024\,g_N E[W].
+\end{equation}
+For $W(r)=r^{2m}$ one has \eqref{eq:high}, with
+$C_m=2^{2m+2}$ for every integer $m\ge1$. For $N\ge2$ the capped
+weight $W(r)=(\min(r,N)^5-1)^2$ on $r\ge1$ satisfies
+\begin{equation}\label{eq:flux5}
+ |2F[W]|\le4096\,g_N E[W].
+\end{equation}
+\end{lem}
+\begin{proof}
+Use reality to sum over $k+p+q=0$ and average over the six
+permutations. Since the cyclic wedges agree, the symmetrized
+coefficient, apart from a factor $1/6$ and an orientation sign, is
+the wedge times
+\begin{equation}\label{eq:three}
+  (W(R)-W(S))(1/S-1/l)
+  +(W(l)-W(S))(1/R-1/S),
+\end{equation}
+where $R\ge S\ge l>0$ are the three lengths. We have $R-S\le l$,
+$R\le2S$, and the wedge has magnitude at most $l S$.
+For the two weights in \eqref{eq:pair}, if $l>N$ then
+\eqref{eq:three} vanishes. Both a constant and a constant multiple
+of $1/r$ cancel exactly.
+
+For $l\le N$, let $W_*=\min(W(R),W(S))$.
+The absolute logarithmic slope of either weight is at most $\gamma$,
+piecewise on the positive axis. Hence
+\[
+ |W(R)-W(S)|\le ((R/S)^\gamma-1)W_*
+           \le (2^\gamma-1)(l/S)W_* .
+\]
+The last bound is the chord estimate for $(1+x)^\gamma$ on $[0,1]$.
+Also $W(l)\le(S/l)W(S)$ since $rW(r)$ is nondecreasing.
+After multiplication by the wedge the two terms in \eqref{eq:three}
+are bounded respectively by $(2^\gamma-1)l W_*$ and
+$l(S/R)W(S)\le 2^\gamma l W_*$.
+
+To sum a bound $A l W_*$, fix the vector with length $l$.
+Use
+\[
+ W_*|a_k a_p|
+ \le \tfrac12\big(W(R)|a_k|^2+W(S)|a_p|^2\big)
+\]
+on the larger pair. For either of the two terms the other large
+vector is uniquely determined. The at most six orderings cancel
+the factor $1/6$. This proves \eqref{eq:flux} with room to spare.
+For $W=r^{2m}$ apply the same calculation without the condition
+$l\le N$, retaining $l\le r$ for the large vector being summed.
+This gives the asserted $C_m$.
+
+For the capped fifth power, all-high triples again cancel, and
+$S=1$ forces $l=1$ and \eqref{eq:three} to vanish.
+Otherwise $S\ge\sqrt2$. By monotonicity $W_*=W(S)$.
+If $S<N$, then $W(S)\ge S^{10}/2$ and
+\[
+ W(R)-W(S)\le R^{10}-S^{10}
+       \le 1023(l/S)S^{10}.
+\]
+If $S\ge N$, the difference is zero. The second term after
+multiplication by the wedge is at most $l W(S)$.
+Thus $A=2047$ works and proves \eqref{eq:flux5}.
+\end{proof}
+
+Put $\rho=(4-\gamma)/2>0$, so $\rho+e/2=\beta$.
+Cauchy--Schwarz gives
+\begin{equation}\label{eq:gradient}
+ g_N\le \left(\sum_{0<r\le N}r^{2-\gamma}\right)^{1/2}\sqrt{U_N}
+       \le C_\gamma N^\rho\sqrt{U_N}.
+\end{equation}
+Indeed the lattice shell of maximum coordinate $m$ has $8m$ points
+with $r\ge m$. For $\gamma=3$ one may take $C_\gamma=\sqrt8$.
+We sometimes use the larger value $64$ to match the formal estimates.
+
+\begin{lem}[Dissipative ordering]\label{lem:order}
+If $|2F[w_N]|\le A Y_N$ and $|2F[v_N]|\le A Z_N$ on an interval,
+then, wherever $Z_N>0$, the quotient $q_N=Y_N/Z_N$ satisfies
+\begin{align}
+ q_N'&\le 2A q_N,&
+ Z_N'&\ge -(A+2\nu q_N^\beta) Z_N . \label{eq:quot}
+\end{align}
+For every $L\ge N$ one has
+\begin{equation}\label{eq:split}
+ D_N^*\ge L^\beta(Y_N-LZ_N).
+\end{equation}
+\end{lem}
+\begin{proof}
+With respect to the probability proportional to $w_N |a_k|^2$,
+the functions $r^\beta$ and $\max(r,N)^{-1}$ are oppositely
+ordered. Integrating the product of their differences over two
+independent copies gives $D_N^* Z_N\ge Y_N G_N$. Thus dissipation
+contributes a nonpositive term to the quotient derivative.
+For the probability proportional to $v_N|a_k|^2$, the mean of
+$\max(r,N)$ is $q_N$. Concavity gives $G_N/Z_N\le q_N^\beta$.
+Finally for $r\le L$ the summand on the right of \eqref{eq:split}
+is nonpositive and for $r>L$ the inequality is termwise.
+\end{proof}
+
+If the solution vanishes at an interior time, uniqueness and the
+zero solution give a global extension. Thus every quotient used
+below under the assumption $T<\infty$ is well defined.

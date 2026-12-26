@@ -1,0 +1,421 @@
+\section{A large vertical average and rapidly varying data}\label{sec:moving}
+
+We prove Theorem~\ref{thm:moving}. Multiplication of the second
+coordinate by $K$ creates a large gap between the vertical mean
+and every nonzero vertical frequency. It also puts a factor $K$
+in front of transport by the mean velocity. We retain the gap
+by working on an exact sublattice. To handle the large transport
+we translate the fast coordinate by the displacement induced by
+the evolving mean. The fractional Laplacian in these coordinates
+will be kept in its exact conjugated form.
+
+\subsection{An analytic estimate with a small radius}
+For $0<r_0\le1/4$ write
+\[
+ \mathcal F_{r_0}(F)=
+ \sum_{j,m\in\Z}(1+|j|+|m|)^{16} e^{2r_0(|j|+|m|)}
+                              |\wh F(j,m)|.
+\]
+In this section $\mathcal R=J\nabla\Lambda^{-1}$. Constants in
+$\lesssim$ may depend on $\beta$ and the fixed profile bound.
+
+\begin{prop}\label{prop:small-radius}
+Let $K\ge1$ be an integer. For all real mean-zero $F$ with
+$\mathcal F_{r_0}(F)\le M_*$, the solution $h$ from $A F(x,Ky)$
+is global provided
+\begin{equation}\label{eq:small-radius}
+       |A|/(\nu K^\beta)\le c_*r_0 ,
+\end{equation}
+where $c_*>0$ depends only on $\beta,M_*$. With $v=\mathcal R h$,
+\begin{align}
+ \int_0^\infty(\norm{\nabla h}_\infty+\norm{\nabla v}_\infty)\dd t
+       &\le C_* |A| K^{1-\beta}/\nu,\label{eq:large-strain}\\
+ \sup_{t\ge0}\norm{h(t)}_{H^7}&\le C_* |A|(K+r_0^{-1})^{C_*}
+                    \label{eq:large-sob}
+\end{align}
+for $C_*$ with the same dependence.
+\end{prop}
+
+\subsection{Equations in the translated coordinate}
+Take $A>0$ by changing $F$ if necessary. The case $A=0$ is immediate.
+Set
+\[
+ z=\nu K^\beta t,\qquad \eps=A/(\nu K^\beta),\qquad
+ \frac{h(t,x,y)}{A}= B(z,x)+g(z,x,Z),\qquad Z=K(y-\Gamma(z,x)).
+\]
+The vertical average is $B$ and $g$ has mean zero in $Z$.
+Take $\Gamma(0,x)=0$ and
+$\Gamma_z=\eps\partial_x|\partial_x|^{-1} B$.
+Use $C=\Gamma_x$, and let $\Pi$ be the $Z$ average.
+For $m\ne0$ dual to $Z$, put
+\begin{align*}
+ V_m f&=e^{-imK\Gamma} f,\\
+ T_m&=V_m^{-1}(m^2-K^{-2}\partial_x^2)^{-1/2}V_m,\qquad
+ S_m=V_m^{-1}(m^2-K^{-2}\partial_x^2)^{\beta/2}V_m .
+\end{align*}
+Write $T,S$ for the corresponding operators on fields of zero
+vertical average. Unitarity on $L^2_x$ gives
+$\norm{T_m}\le1/|m|$ and $S_m\ge |m|^\beta$.
+
+The fast stream function divided by $A$ is $K^{-1}Tg$.
+The two physical derivatives act by $\partial_x-KC\partial_Z$
+and $K\partial_Z$. Thus the fast velocity divided by $A$ is
+\[
+             (-(Tg)_Z,\ K^{-1}(Tg)_x-C(Tg)_Z).
+\]
+Its action on $Z$ is $(Tg)_x$. Transport by the mean cancels the
+time derivative of the translation. Consequently the equations are
+\begin{equation}\label{eq:translated}
+ \begin{aligned}
+ C_z&=-\eps|\partial_x| B,\\
+ B_z+K^{-\beta}|\partial_x|^\beta B&=\eps\Pi\mathcal N,\\
+ g_z+Sg&=\eps\big((Tg)_Z B_x+(1-\Pi)\mathcal N\big),\\
+ \mathcal N&=(Tg)_Zg_x-(Tg)_xg_Z .
+ \end{aligned}
+\end{equation}
+Here and throughout the proof $\Pi\mathcal N$ has zero spatial
+mean by the divergence identity for the Jacobian. The initial
+mean and fast field are $\Pi F$ and $(1-\Pi)F$.
+
+\subsection{Counting derivatives in both variables}
+
+Fix $p=k=6$. For $0<r\le d\le1$ define
+\begin{align}
+ U_n(d,r)&=d^{\min(n,p)}r^{(n-p)_+},\qquad
+ w_{ij}=\frac{(1+i+j)^k U_{i+j}(d,r)}{i!\,j!},\nonumber\\
+ \norm{f}_{d,r}&=\sum_{m\in\Z}\sum_{i,j\ge0}
+ w_{ij}|m|^j\norm{\partial_x^i f_m}_{L^2_x} .                   \label{eq:two-radii}
+\end{align}
+Set $|m|^0=1$ also at $m=0$. We use
+\[
+ G=\norm{g}_{d,r},\quad B_0=\norm{B}_{1,r},\quad
+ C_0=\norm{C}_{1,r},\quad G_\beta=\norm{|\partial_Z|^\beta g}_{d,r}.
+\]
+The symbols $G_1,B_1,C_1$ stand for the derivatives of
+$G,B_0,C_0$ with respect to $r$ with functions and $d$ held fixed.
+This convention for $G_1$ refers to the derivative of the norm
+weights. Only exponents $0<\beta<1$ occur in $G_\beta$.
+
+
+For $0\le j\le i$ and $l=0,1,2$ one has
+\begin{equation}\label{eq:shifted-weight}
+                      U_{i+j}\le d^{-l}U_i U_{j+l}.
+\end{equation}
+Indeed $U_n=d^n(r/d)^{(n-p)_+}$, and
+$(i+j-p)_+\ge(i-p)_++(j+l-p)_+$. If $i\ge p$, use
+$(j+l-p)_+\le j$. If $i<p$ the only case requiring a check
+is $j+l>p$, when $i\ge j\ge p-1\ge l$.
+
+Write $\norm{f}=\norm{f}_{d,r}$ within the next estimates and let
+each $\partial$ denote either label derivative. We have
+\begin{align}
+ \norm{f h}&\lesssim d^{-1}\norm{f}\norm{h},\nonumber\\
+ \norm{\partial f\,\partial h}
+ &\lesssim d^{-2}\big(\norm{\partial f}\norm{h}
+                         +\norm{f}\norm{\partial h}\big),\label{eq:prod-label}\\
+ \norm{\partial f}&\lesssim d^{-1}\norm{f}+\partial_r\norm{f}.
+ \nonumber
+\end{align}
+The factorials cancel the two Leibniz coefficients, using
+$|m_1+m_2|^j\le(|m_1|+|m_2|)^j$ for the second one. For the first
+two inequalities, let $i\ge j$ now denote the two \emph{total}
+orders in the product expansion, without the displayed derivatives.
+Give the larger slot the $L^2_x$ bound and the polynomial weight,
+at cost $2^k$. For the smaller slot take a spatial supremum using
+$\norm{u}_\infty\lesssim\norm{u}_2+\norm{\partial_x u}_2$.
+Shift the indices for that extra derivative and for the displayed
+derivative on this slot when present. The factorial ratio costs
+at most $(j+2)^2$, paid for by the unused polynomial weight.
+Apply \eqref{eq:shifted-weight} to the shifted indices and sum.
+The last estimate follows by shifting a single index and using
+$n\le(p+1)(n-p)$ when $n>p$.
+
+For a factor from the mean we can improve the product estimate to
+\begin{equation}\label{eq:mixed-label}
+        \norm{f B_x}\lesssim (B_0+d^{p-1}B_1)\norm{f}.
+\end{equation}
+For the entries of the derivative array of $B_x$ with indices
+$0\le i\le p-2$ use their sup norms, bounded by a constant times
+$B_0$. The part at $i=p-1$ costs at most $c d^{p-1} B_0$ in
+\eqref{eq:two-radii}. The remaining part costs at most $c d^p B_1$
+by the single index shift. On these last two parts use the first
+product bound, paying one factor $d^{-1}$. When using such a
+restricted sum, its supremum estimate on a derivative uses only
+the derivative itself and its successor. Both are in the tail.
+
+\subsection{Commutators with the phase}
+Put
+\[
+ \delta_C=\sum_{i=1}^{p-2}\frac{(1+i)^k d^i}{i!}
+             \norm{\partial_x^i C}_\infty+d^{p-2}C_0 .
+\]
+For $\delta_C$ sufficiently small in terms of $\beta$ we claim
+\begin{align}
+ \sum_{m\ne0}\sum_{i,j\ge0}w_{ij}|m|^j
+       \norm{[\partial_x^i,S_m]g_m}_2&\le G_\beta/4,\nonumber\\
+ \norm{Tg}+\norm{(Tg)_Z}&\lesssim G,\label{eq:phase-bound}\\
+ \norm{(Tg)_x}&\lesssim G_1+d^{-1}(1+C_0+C_1)G .\nonumber
+\end{align}
+The proof uses reality of the full phase. For $m\ne0$ and
+$y'\in\R$ put $h'=y'/(K|m|)$. Before conjugation the kernel for
+$T_m$ integrates translations $x\mapsto x-h'$ on the periodic lift
+against $|m|^{-1}P(y')\dd y'$. The ungauged operator for $S_m$ is
+$|m|^\beta$ times the identity plus $|m|^\beta$ times the integral
+of the function minus its translate against $Q(y')\dd y'$, with
+\begin{align*}
+ P(y')&=\frac{1}{\sqrt\pi}\int_0^\infty e^{-v}v^{-1/2}
+                  \frac{e^{-(y')^2/(4v)}}{\sqrt{4\pi v}}\dd v,\\
+ Q(y')&=\frac{\beta}{2\Gamma(1-\beta/2)}
+               \int_0^\infty e^{-v}v^{-1-\beta/2}
+                  \frac{e^{-(y')^2/(4v)}}{\sqrt{4\pi v}}\dd v .
+\end{align*}
+These follow from the gamma integral and the heat representation
+of a positive fractional power. For $l\ge1$,
+\begin{equation}\label{eq:phase-moment}
+        \int_\R |y'|^l(P+Q)(y')\dd y'\le c_\beta^{l+1}l!.
+\end{equation}
+Indeed $\exp(|y'|/2)-1$ is integrable against both densities.
+In the heat integral its Gaussian average is $O(\sqrt v)$ for
+$v\le1$ and $O(e^{v/4})$ otherwise. Here $\beta<1$ is used.
+
+
+Conjugation multiplies the translation by
+$e^{imK(\Gamma(x)-\Gamma(x-h'))}$. First separate the term with
+all derivatives on $g_m$, giving $T_m\partial_x^i g_m$ or
+$S_m\partial_x^i g_m$. For every other term use the Taylor
+expansion in the differentiation variable, factoring out the
+undifferentiated exponential of modulus one. At order $l$ in the
+increment of the exponent, the factorial rule contributes $1/l!$
+and $l$ derivatives of positive orders $i_1,\ldots,i_l$. Each
+derivative of the exponent is bounded by
+\[
+                    |y'|\int_0^1
+               |\partial_x^{i_j} C(x-\zeta h')|\dd\zeta .
+\]
+These are estimates on real translates, uniform in $m$.
+Entries with $1\le i_j\le p-2$ take their indicated supremum bounds.
+The remaining derivative array of $C$ has norm at most
+$d^{p-1} C_0$ before taking a supremum. Give the largest total
+order among these remaining factors and $g_m$ the $L^2$ norm
+and polynomial weight. Use \eqref{eq:shifted-weight} repeatedly,
+starting with this largest order and adding each other factor.
+There is at most one factor $d^{-1}$ per high-order $C$ array.
+Indeed, if $g_m$ needs a supremum, one such array has the $L^2$
+slot. The additional polynomial factor in $l+1$ is bounded by
+a fixed exponential in $l$. Thus \eqref{eq:phase-moment} gives
+a bound by $\sum_{l\ge1}(c_\beta'\delta_C)^l$ times the input
+norm with multiplier $|m|^\beta$ or $|m|^{-1}$, respectively.
+This proves the first two estimates of \eqref{eq:phase-bound}.
+
+For the last one write $(Tg)_x=Tg_x+[\partial_x,T]g$.
+The commutator gives one extra factor
+$imK(C(x)-C(x-h'))$. Dividing its absolute value by $|y'|$
+leaves an average bound involving $C_x$.
+Treat this as one full additional input of norm at most
+$c(C_0+C_1)$ by shifting its index at $d=1$.
+It costs at most one more factor $c/d$ and an extra moment in
+\eqref{eq:phase-moment}. The resulting factor $l+1$ in the
+series preserves convergence. This proves the claim.
+
+\subsection{The two radii and global existence}
+Project \eqref{eq:translated} onto finite symmetric rectangles in
+the two label frequencies, applying the exact operators before
+projection. The equation for $C$ needs no additional projection.
+These finite smooth systems preserve reality and both mean
+conditions. Each projection is contractive on the $L^2_x$
+derivative norms used here. In the leading term of $S_m$ the
+test derivative is already in the projection range, so the
+lower bound $|m|^\beta$ is unchanged. All norm inequalities below
+hold almost everywhere in time. At a zero of a differentiated
+coefficient one can use the upper derivative bound by the norm
+of the inhomogeneity. For any fixed truncation the differentiated
+sums are locally absolutely convergent.
+
+Choose $M_1\ge1$, depending only on $M_*$, to bound $G(0)+B_0(0)$.
+This is possible uniformly in $r_0$. For each input Fourier
+coefficient the sum over total order in \eqref{eq:two-radii}
+has weight at most
+\[
+ \sum_{n\ge0}(1+n)^k U_n(d,r)\frac{a^n}{n!}
+             \le c(1+a)^{p+k} e^{ra},\qquad a=|j|+|m|,
+\]
+by shifting the factorial by $p$ for $n>p$.
+
+Set $d=d_0(1+z)^{-2}$, $r=r_0(1+z)^{-3}$,
+$R=-r'=3r_0(1+z)^{-4}$ and
+\[
+          H=B_0+d^2 C_0,\qquad H_1=B_1+d^2 C_1,\qquad E=H+G .
+\]
+Take $0<d_0\le1/4$ small below. We can assume $r_0\le d_0$
+by reducing $r_0$ by at most a fixed factor and adjusting $c_*$
+in \eqref{eq:small-radius}. Suppose on an initial interval that
+\begin{equation}\label{eq:bootstrap-phase}
+                 E\le4M_1,\qquad G\le3M_1 e^{-z/2}.
+\end{equation}
+The mean equation for $C$ gives
+$\norm{\partial_x^i C}_\infty\lesssim M_1\eps z$ for $i\le p-2$
+from the first $p$ derivatives of $B$. Hence
+$\delta_C\lesssim M_1(d\eps z+d^{p-4})$,
+which is sufficiently small for \eqref{eq:phase-bound} by choosing
+$d_0$ small in terms of $M_1,\beta$, assuming $\eps\le1$.
+
+
+The two norm inequalities now read
+\begin{equation}\label{eq:mean-fast}
+ \begin{aligned}
+ H'+R H_1+K^{-\beta} B_0
+ &\le c_p\eps d^2(B_0+B_1)+\mathcal E,\\
+ G'+R G_1+\tfrac34 G_\beta
+ &\le c\eps(B_0+d^{p-1}B_1)G+\mathcal E,\\
+ \mathcal E&=\eps P_*(z)G\big(G_1+(1+H_1)G\big)
+ \end{aligned}
+\end{equation}
+with $P_*(z)=c_1(1+z)^b$ independent of $r_0,\eps,K$.
+In detail, $B$ has spectral gap one in $x$, and the weight $d^2$
+on the equation for $C$ produces the first error in the first
+line. The leading $S$ term and \eqref{eq:phase-bound} give the
+coefficient $3/4$. The linear term with $B_x$ uses
+\eqref{eq:mixed-label}. For the Jacobian use
+\eqref{eq:prod-label} and \eqref{eq:phase-bound}, obtaining
+\[
+ \norm{\mathcal N}_{d,r}
+ \lesssim d^{-2}G\big(G_1+d^{-1}(1+C_0+C_1)G\big).
+\]
+We have $\norm{\Pi\mathcal N}_{1,r}\le d^{-p}\norm{\mathcal N}_{d,r}$
+directly from the weights. Since $d^2 C_0\le4M_1$ and
+$d^2 C_1\le H_1$, only fixed powers of $d^{-1}$ enter $P_*$.
+The derivatives of the weights in $d$ have favorable sign.
+
+Take $\xi=1/(2000M_1)$. For $\eps\le c_*r_0$ with $c_*$ small,
+\begin{align*}
+ c_p\eps d^2&\le R/16,\qquad
+        c_p\int_0^\infty\eps d^2\dd z\le 1/32,\\
+ c\eps d^{p-1}+\eps P_*(z)G&\le\xi R,\qquad
+        4c\eps M_1+2\eps P_*(z)G\le 1/16.
+\end{align*}
+Indeed $d^2=d_0^2(1+z)^{-4}$ and the polynomial in the last two
+bounds is multiplied by $e^{-z/2}$. Adding the inequalities in
+\eqref{eq:mean-fast} and using $G\le G_\beta$ gives
+\[
+ E'+\tfrac12 R(G_1+H_1)+\tfrac58 G_\beta+K^{-\beta} B_0
+       \le c_p\eps d^2 E .
+\]
+In particular $E\le2M_1$, $\int R H_1\dd z\le4M_1$ and
+$\int B_0\dd z\le2M_1 K^\beta$ on this interval. The second
+inequality separately gives
+$G'+5G/8\le2\xi R H_1G$, hence $G\le 2M_1 e^{-5z/8}$.
+Both bounds in \eqref{eq:bootstrap-phase} improve strictly, so
+the estimates hold for all $z$.
+
+On every bounded interval both radii stay positive, giving
+bounds for every fixed spatial derivative. For fixed $K$ the
+smooth translation, the ordinary Fourier multipliers and the
+inverse translation have uniform bounds between any fixed
+derivative orders allowing a sufficiently large finite loss.
+Equivalently, one can apply the physical multipliers to the
+smooth periodic lift and then undo the change of variables.
+Equation~\eqref{eq:translated} therefore bounds the first time
+derivatives in every fixed spatial order. By diagonal compactness
+there is a limit, smooth in space, solving the integral equations.
+Differentiating those equations recovers smoothness in time.
+Reconstruction gives a global solution of \eqref{eq:sqg}, unique
+by Section~\ref{sec:eq}.
+
+\subsection{Physical estimates}
+The first three label derivatives of $g$ and $Tg$ in
+$\ell^1_m L^2_x$ cost at most $c d^{-3}G$. This controls the
+first two derivatives in sup norm. The first two derivatives of
+$C$ and $C$ itself cost at most $c M_1 d^{-2}$ in sup norm.
+The derivative of the mean velocity is bounded by $cB_0$.
+Using the formula for the physical velocity,
+\[
+ \norm{\nabla h}_\infty+\norm{\nabla v}_\infty
+    \lesssim |A|\big(B_0+K(1+z)^{b'}e^{-5z/8}\big).
+\]
+Integration in $\dd t=\dd z/(\nu K^\beta)$ gives
+\eqref{eq:large-strain} since $K^\beta\le K$.
+Higher derivatives of the fast field cost a fixed polynomial in
+$K,r^{-1},d^{-1},C_0$ times $G$. The exponential decay absorbs
+all powers of $z$ in this estimate. For the seventh derivative
+of the mean use the linear Duhamel formula in $H^7$.
+Direct differentiation of the Jacobian gives
+$\norm{\Pi\mathcal N}_{H^7_x}\lesssim r_0^{-b''}
+(1+z)^{b''}e^{-5z/4}$ with a fixed $b''$. This is integrable.
+Contractivity of the mean evolution gives \eqref{eq:large-sob}
+and completes the proof of Proposition~\ref{prop:small-radius}.
+
+
+\subsection{Perturbations on the full torus}
+The following elementary stability estimate tracks the dependence
+on the integrated gradients. Normalize $\nu=1$ by
+Section~\ref{sec:scaling}. Let $h$ be any global smooth mean-zero
+solution with velocity $v$, and write
+\[
+ J(t)=\norm{\nabla h(t)}_\infty+\norm{\nabla v(t)}_\infty,\quad
+ I=\int_0^\infty J(t)\dd t,\qquad
+ L=1+\sup_{t\ge0}\norm{h(t)}_{H^7}.
+\]
+Suppose $I,L$ are finite. Every smooth real mean-zero perturbation
+of $h(0)$ of $H^6$ norm at most $c L^{-2}e^{-C I}$ gives a
+global solution, for absolute $c,C>0$.
+
+Indeed, let $w$ be the difference and $u_w=\mathcal R w$.
+On its interval of smooth existence
+$\norm{w(t)}_2\le e^{-t+I}\norm{w(0)}_2$ by the energy estimate
+and the unit spectral gap. Write $X=\norm{w}_{H^6}$ using the
+sum of squared derivative norms. Then
+\begin{equation}\label{eq:perturb-full}
+ X'+X\le C J(t) X+C X^2+C L\big(\norm{w}_{H^3}
+                                      +\norm{u_w}_{H^3}\big).
+\end{equation}
+For transport by $v$, the undifferentiated velocity cancels.
+In a commutator of order $q\ge2$ with $j$ derivatives on $v$,
+use exponents $2(q-1)/(j-1)$ and $2(q-1)/(q-j)$, interpreting
+a zero denominator as infinity. Interpolating gradients between
+$L^\infty$ and $H^{q-1}$ gives the sum of the endpoint bounds
+$\norm{\nabla v}_\infty X$ and $\norm{v}_{H^6}\norm{\nabla w}_\infty$.
+At order one the first bound suffices.
+For $u_w\cdot\nabla h$ the product estimate uses
+$\norm{u_w}_\infty\norm{h}_{H^7}$ and
+$\norm{u_w}_{H^6}\norm{\nabla h}_\infty$. The quadratic
+transport costs $C X^2$. This proves \eqref{eq:perturb-full}
+by Sobolev embedding and the Sobolev multiplier bound for
+$\mathcal R$.
+
+Interpolation and Young's inequality bound the final term by
+$X/4+C L^2\norm{w}_2$. While $C X\le1/4$, integration yields
+$X(t)\le C' L^2 e^{C'I-t/2} X(0)$. Norms at zero can be treated by
+regularization. The claimed bound on $X(0)$ closes this estimate
+and gives continuation.
+
+\begin{proof}[Proof of Theorem~\ref{thm:moving}]
+After viscosity normalization truncate $F$ to $|j|+|m|\le K$
+and take $r_0=b K^{\gamma-1}$ with $b>0$ small and $2b\le a/2$.
+On that support $2r_0 u\le a u^\gamma/2$ for $u=|j|+|m|$,
+so the bound on $\mathcal F_{r_0}$ is uniform. If
+$|A|/\nu\le c K^{\beta+\gamma-1}$, reduce $c$ to apply
+Proposition~\ref{prop:small-radius} to the normalized datum
+with the truncated shape. Its solution satisfies
+\[
+            I\le C_* c K^\gamma,\qquad L\le C_*'(1+K)^{C_*'},
+\]
+with constants independent of $c\le1$.
+The discarded part of the normalized datum has $H^6$ norm
+at most $C c(1+K)^7e^{-aK^\gamma/2}$ by absolute summation of
+the remaining exponential with six polynomial weights.
+Add the allowed extra perturbation. To meet the preceding
+stability condition, first take $c$ so small that $C C_* c<a/4$
+in the exponential, and then use boundedness of a fixed polynomial
+times $e^{-aK^\gamma/4}$. This proves the theorem.
+\end{proof}
+
+For any fixed smooth profile one obtains the smaller range
+$|A|\le c_F\nu K^{\beta-1}\log(2K)$ without the Gevrey hypothesis.
+In the same proof take $r_0=b\log(2K)/K$. For $2\le u\le K$,
+$r_0 u\le b\log(2u)$ since $\log(2u)/u$ is decreasing there.
+The analytic norm of the truncation now costs only a polynomial
+weight, $e^{CI}$ costs a fixed power of $K$, and the discarded
+tail decays faster than any power. At a fixed strict power the
+amplitude on this last scale tends to zero, even though
+$|A|K^{1-\beta}/\nu$ can grow logarithmically.
+

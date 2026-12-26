@@ -1,0 +1,442 @@
+\section{Introduction}\label{sec:intro}
+
+Let $\T^2=(\R/2\pi\Z)^2$, equipped with probability Haar measure.
+We study
+\begin{equation}\label{eq:sqg}
+ \partial_t\theta+u\cdot\nabla\theta+\nu\Lambda^\beta\theta=0,
+ \qquad u=J\nabla\Lambda^{-1}\theta,\qquad
+ \theta(0)=\theta_0 .
+\end{equation}
+Here $J(x_1,x_2)=(-x_2,x_1)$, $\Lambda=(-\Delta)^{1/2}$, $\nu>0$,
+$0<\beta<1$, and the datum is smooth, real and mean zero. The
+zero mode of $\Lambda^{-1}$ is set to zero. We use the maximal
+smooth solution and denote its lifespan by $T\in(0,\infty]$.
+In particular $T<\infty$ means that no smooth solution with the
+given datum exists on the closed interval $[0,T]$.
+
+Two questions motivate the estimates below. If a finite first
+singularity occurs, what must still be visible in a weak snapshot at
+the endpoint? Conversely, how much high-frequency oscillation can one
+permit in a global solution with a given large low-frequency mode?
+Both questions involve a distinction between the energy accumulated
+over many scales and the energy seen at a single scale.
+
+The whole-plane scaling of \eqref{eq:sqg} preserves the homogeneous
+Sobolev norm of order $2-\beta$. It also preserves the H\"older
+seminorm of order $1-\beta$. The maximum principle and the $L^2$
+balance control neither quantity uniformly at small scales. For a
+smooth solution the time of existence can be bounded from below by
+a function of a higher norm. A corresponding lower bound on that
+higher norm near a putative singularity allows all the growth to
+move out to arbitrarily high frequencies. In particular such a bound
+alone gives no information on the weak trace.
+
+Write $a_k(t)=\wh\theta(k,t)$, $r=|k|$, $s=2-\beta$, and omit the
+zero mode from sums. A quantity of interest is
+\begin{equation}\label{eq:U}
+ U_N(a)=\sum_k \min(r,N)^\gamma\min(1,N/r)|a_k|^2,
+ \qquad 2s<\gamma<4,\qquad e=\gamma-2s .
+\end{equation}
+The weight equals $r^\gamma$ up to $N$ and $N^{\gamma+1}/r$ beyond
+$N$. The second part permits passage to a weak terminal trace.
+Throughout, dyadic cutoffs are $N=2^j$ with $j\in\N_0$.
+
+\begin{thm}[Persistence at a finite endpoint]\label{thm:floor}
+Fix $\beta,\nu,\gamma$ as above. There are positive constants $K$
+and $c$ such that if $T<\infty$, then for every sufficiently large
+dyadic $N$,
+\begin{equation}\label{eq:main}
+ U_N(a(t))\ \ge\ c N^e
+ \qquad\text{for } T/2\le t\le T,\quad \nu N^\beta(T-t)\le K .
+\end{equation}
+Here $a(T)$ is the Fourier sequence of the weak $L^2$ limit at $T$.
+The entry cutoff may depend on the initial mass and $T$. One may take
+$\gamma=4-\beta$ for every $0<\beta<1$. For $3/4\le\beta<1$ and
+$\gamma=3$ one can take
+\begin{equation}\label{eq:constants}
+ K=256,\qquad
+ c=\frac{(\nu/2^{32})^2}{128\exp(512+131072\exp(1024))}.
+\end{equation}
+\end{thm}
+
+This estimate holds simultaneously for many cutoffs at each late
+time. It does not require an upper bound on the rate of blowup.
+It controls a weighted sum of frequencies on both sides of each
+cutoff. A lower bound for every individual annulus would be stronger.
+
+There is a stronger estimate near the upper endpoint $\gamma=4$.
+A direct use of Cauchy--Schwarz to bound $\sum_{r\le N}r|a_k|$
+costs a factor growing with $N$ at that endpoint. Instead, we follow
+the order in which the solution hits a family of levels. This gives
+a penalty that depends on the distance from the observed cutoff.
+
+\begin{thm}[An estimate with logarithmic weights]\label{thm:ladder}
+Let $0<\beta<1$ and $\nu>0$. Put $N=2^J$, $M_i=2^{-i}N$ and
+\[
+ H_M(a)=\sum_k\frac{\min(r,M)^5}{\max(r,M)}|a_k|^2 .
+\]
+If $T<\infty$, then for all sufficiently large $J$,
+\begin{equation}\label{eq:ladder}
+ \sum_{i=0}^J(1+i)\sqrt{H_{M_i}(a(t))}\ge c_\beta\nu N^\beta
+ \qquad (T/2\le t\le T,\ \nu N^\beta(T-t)\le1).
+\end{equation}
+In particular for each $\alpha>0$, on this same interval,
+\begin{equation}\label{eq:logfloor}
+ \sum_{r\le N} r^4\big(1+\log_2(N/r)\big)^{3+\alpha}|a_k(t)|^2
+   +N^5\sum_{r>N}\frac{|a_k(t)|^2}{r}
+ \ \ge\ c_{\beta,\alpha}\nu^2 N^{2\beta}.
+\end{equation}
+The constants are strictly positive and depend only on the
+indicated parameters.
+\end{thm}
+
+Dividing~\eqref{eq:logfloor} by $N^{2\beta}$ and comparing weights
+implies~\eqref{eq:main} for every fixed admissible $\gamma$ with
+$K=1$. Section~\ref{sec:ladder} gives a single spectrum satisfying
+the earlier requirements for all those powers and violating even
+the version of~\eqref{eq:logfloor} with exponent ten.
+
+
+For $i\ge0$ set
+\[
+ d_i(a)^2=\sum_{2^i\le r<2^{i+1}} r^{2s}|a_k|^2 .
+\]
+By orthogonality and finite overlap, $\norm{(d_i)}_{\ell^q}$ is
+equivalent to the usual homogeneous $B^s_{2,q}$ norm on mean-zero
+functions, also for $0<q<1$.
+
+\begin{cor}[Critical growth and terminal divergence]\label{cor:growth}
+If $T<\infty$, then for every $0<q<\infty$,
+\begin{equation}\label{eq:qrate}
+ \liminf_{t\uparrow T}
+ \frac{\sum_i d_i(a(t))^q}{\log(1/(T-t))}>0 .
+\end{equation}
+For any nonnegative nonincreasing sequence $(b_i)$ with
+$\sum_i b_i=\infty$,
+\begin{equation}\label{eq:weighted}
+ \sum_i b_i d_i(a(T))^q=\infty,\qquad
+ \lim_{\substack{t\uparrow T\\m\to\infty}}\ \sum_{i<m} b_i d_i(a(t))^q
+ =\infty .
+\end{equation}
+The two limits in the second expression can be taken independently.
+In particular, the trace is outside the subspace defined by
+$d_i\to0$.
+\end{cor}
+
+For $\beta=3/4$ the squared $\dot H^{5/4}$ norm thus grows at least
+logarithmically. Even after division of the squared Fourier weights
+by $1+\log(1+r)$ the sum diverges at least as a double logarithm.
+We prove quantitative versions in Section~\ref{sec:consequences}.
+
+The argument combines two cancellations. On triples wholly above
+the cutoff, the mass and the Hamiltonian each give exact cancellation.
+On triples crossing the cutoff, the difference of two nearby weights
+moves the derivative to a low frequency. These estimates first force
+a large truncated mass at a time comparable to $N^{-\beta}$ before
+the endpoint. A quotient of the two moments then controls the rate
+at which the truncated Hamiltonian can decrease. The difficulty in
+using this quotient is that it can be arbitrarily large at a single
+time. We obtain a bound at a last crossing by smoothing at half the
+cutoff during an earlier interval. The intervals are nested and use
+one threshold for all cutoffs below a given target.
+
+A related question is whether a weak terminal trace could carry
+strictly less mass than the left limit. Proposition~\ref{prop:jump}
+gives a necessary condition for such a jump. For instance, at
+$\beta=3/4$, membership of the trace in $B^{1/6}_{2,\infty}$
+suffices for strong $L^2$ convergence. This leaves a full derivative
+of regularity, and more, between this assertion and a continuation
+criterion.
+
+We also prove a global result. The explicit conditions are given in
+Theorem~\ref{thm:global}. The following consequence describes the size
+of its initial-data class.
+
+\begin{thm}[Large global solutions]\label{thm:large}
+For each $0<\beta<1$, $\nu>0$ and $M>0$ there exist $m>M$ and an
+integer $n\ge2$ such that for every $R\ge1$ and $H>0$ there is a
+real mean-zero trigonometric polynomial $\theta_0$ with
+\[
+ \wh\theta_0(1,0)=m,\quad \theta_0(0)>2m,\quad
+ \norm{\theta_0}_2>M,\qquad
+ \sum_{|k|>R}|k|^{2s}|\wh\theta_0(k)|^2>H^2 .
+\]
+Its solution is smooth for all time. Moreover,
+$\wh\theta_0(1,n)=0$ and $\wh\theta(1,n,t)\ne0$ for all
+sufficiently small positive times.
+\end{thm}
+
+The nonlinear interaction matters in this example. The first
+eigenspace alone would evolve by the linear equation. Our estimates
+allow small critical energy in each higher shell with no prescribed
+bound on their number. The coefficient $m$, the generated mode and
+the parameters in the stability criterion are fixed before $R,H$.
+
+A second family permits large amplitudes on individual high shells.
+Let $K$ be a positive integer and prescribe the shape \emph{before}
+compressing its second coordinate. Our convention for Gevrey order
+is $1/\gamma$ when the Fourier bound uses a power $\gamma$.
+
+\begin{thm}[A compressed profile with a large mean]\label{thm:moving}
+Let $0<\beta<1$, $0<\gamma\le1$, and $a,M>0$.
+For every smooth real mean-zero profile $F$ satisfying
+\[
+         |\wh F(j,m)|\le M e^{-a(|j|+|m|)^\gamma}
+                      \qquad(j,m\in\Z),
+\]
+the solution is global and smooth for data satisfying
+\begin{equation}\label{eq:moving-input}
+ \theta_0(x,y)=A F(x,Ky)+b(x,y),\qquad
+ |A|\le c\nu K^{\beta+\gamma-1},\qquad
+ \norm b_{H^6}\le c\nu e^{-aK^\gamma}.
+\end{equation}
+Here $b$ is any smooth real mean-zero perturbation on the full
+square torus, and $c>0$ depends only on $\beta,\gamma,a,M$.
+\end{thm}
+
+For instance, at $\beta=3/4$ the admissible amplitudes grow like
+$K^{1/2}$ for $\gamma=3/4$ and $K^{3/4}$ for analytic profiles.
+The vertical average of $F$ is unrestricted within the displayed
+bound. For $F=\cos x+\cos y$ and $b=0$, the ratio of the initial
+transport and dissipation norms in $L^\infty$ is
+$|A|(K-1)/(\nu(1+K^\beta))$. It can grow linearly in $K$.
+Corollary~\ref{cor:two-fast} gives a separate explicit amplitude
+constant and a quantitative transfer estimate for two nonparallel
+fast waves.
+
+
+\paragraph{Signed transfer and growth along global solutions.}
+There is a second way to test a putative singularity.
+In each triad we divide the signed change of the order-three Sobolev
+energy between the two larger frequencies. Given an output $q$,
+write $R_q(N,t)$ for the resulting rate from triads whose shortest
+member has length greater than $N$.
+Theorem~\ref{thm:net} gives a necessary and sufficient condition
+for nonextension on a smooth trajectory. In particular a finite
+first loss at $T$ forces
+\[
+ R_q(N,t)>\nu |q|^\beta+c/(T-t)
+\]
+at arbitrarily late times. Theorem~\ref{thm:transport-rate}
+allows any $0<c<2$ and selects a cutoff comparable to
+$(T-t)^{-1}$, with constants depending on the initial amplitude.
+
+How large can transfer be without breakdown?
+Theorems~\ref{thm:shear-stable} and~\ref{thm:shear-growth} give
+global solutions starting with two perpendicular waves on which
+the amplification factor of the homogeneous $H^s$ norm can exceed
+any prescribed number for every fixed $s>5/2$. For $\beta=3/4$
+and $s=3$ we obtain a factor at least a constant times
+$(A/\nu)^{2/7}$, where $A$ is the amplitude parameter in
+\eqref{eq:shear-data}. Even the integrated positive excess over
+damping can be arbitrarily large on a short interval
+(Corollary~\ref{cor:net-large}). These conclusions vary the
+initial data while keeping $\beta$ and $\nu$ fixed.
+
+\subsection{Relation to previous results}
+
+\paragraph{The exponent and the data.}
+We use the order of $\Lambda$, so that $(-\Delta)^\alpha$ has
+order $\beta=2\alpha$. At $\beta=1$ the periodic modulus argument of
+Kiselev, Nazarov and Volberg~\cite{KNV} gives global regularity for
+arbitrary smooth data. Dabkowski, Kiselev and Vicol~\cite[Theorem 1.1]{DKV}
+retain order-one dissipation and allow a slowly growing velocity
+multiplier. Dabkowski, Kiselev, Silvestre and Vicol~\cite{DKSV}
+also treat the usual velocity with weaker dissipation. In their
+kernel notation a fixed power $m(r)=r^{-\beta}$ gives
+$\int_0^1m(r)\dd r<\infty$, whereas the modulus argument requires
+divergence. For the power equation, Coti Zelati and Vicol~\cite[Theorem 1.1
+and Corollary 1.2]{CZV} obtain global existence on the torus for
+large data by choosing the exponent close enough to one in terms of
+an initial norm bound. Here one can fix the power before choosing
+the amplitude, at the cost of restrictions on the spectrum.
+
+Liu, Pan and Wu~\cite{LPW} construct large solutions on the plane
+using localization near a circle in frequency space. Bulut and
+Dong~\cite{BD} treat perturbations of radial data on the plane.
+Our periodic criterion uses the gap above the first eigenvalue,
+small mass in excess of the Hamiltonian, and a critical bound on
+each higher shell. The examples in Theorem~\ref{thm:large} use
+many widely separated shells. Smallness of the sum of their
+critical energies would be a stronger requirement.
+
+\paragraph{Compression in one coordinate.}
+Zhang and Li~\cite[Theorem~1.1]{ZL} allow a large heat flow on
+$\R^2$ supported in a fixed frequency annulus. They impose
+smallness conditions on the initial remainder and on the
+time integral of the transport term of that heat flow in $H^3$.
+To see the difference in the mechanism, take the periodic heat
+flow $h$ from $A(\cos x+\cos Ky)$, with $K\ge2$. Directly,
+\[
+ \int_0^\infty \norm{(J\nabla\Lambda^{-1}h)\cdot\nabla h}_{L^\infty}\dd t
+     =\frac{A^2(K-1)}{\nu(1+K^\beta)} .
+\]
+Even this weaker integral can be arbitrarily large in
+Theorem~\ref{thm:moving}. We follow the shear of the vertical
+average and estimate the remaining transport in the moving variables.
+The amplitude bound is uniform over all profiles with the indicated
+Fourier envelope.
+
+Li and Zhao~\cite[Theorems~1.1 and~1.3]{LZ} study the linearized
+dynamics about a decaying sinusoidal shear on a rectangular torus
+at orders $\beta=1,2$. They also discuss general powers for the
+frozen operator in \cite[Section~1.3]{LZ}.
+For the nonlinear supercritical equation on the plane,
+D.~Li~\cite[Theorem~1.1]{Li} proves local Gevrey smoothing from
+critical $H^{2-\beta}$ data at unit viscosity.
+In our proof Gevrey decay in the uncompressed coordinates is an
+initial assumption on $F$. The perturbation in
+\eqref{eq:moving-input} needs only a small Sobolev norm.
+
+\paragraph{A possible first singularity.}
+The criterion of Dong and Pavlovi\'c~\cite[Theorem 3.4]{DP}
+uses finite time integrability with a corresponding increase in
+spatial order. Dai~\cite[Theorem 1.1]{Dai} controls low frequencies
+up to a solution-dependent dissipation wavenumber. On the plane,
+Akridge and Bradshaw~\cite[Theorems 1.2 and 1.3]{AB} analyze the
+relative size of low and high frequencies, including a type I
+criterion and one using smallness below a moving cutoff. We obtain
+a lower bound at every sufficiently large cutoff over a time
+interval depending on that cutoff, with no type I hypothesis.
+The estimate persists in the trace even if the mass has a jump.
+
+The estimates of Colombo and Haffter on spacetime singular sets
+in the plane apply in the ranges $(1+\sqrt{33})/8<\beta<1$
+in~\cite[Theorem 1.1]{CH} and $\sqrt{2/3}<\beta<1$
+in~\cite[Theorem 1.1]{CH2}. Both lower thresholds exceed $3/4$.
+Their results concern Leray--Hopf solutions with the relevant
+suitability properties. Our estimates use no continuation of the
+classical solution through its first possible singular time.
+
+\paragraph{Quadratic cancellation and the role of diffusion.}
+Kiselev and Nazarov~\cite[Section 2]{KN} exploit both quadratic
+invariants of inviscid SQG in their energy transfer argument.
+A quotient of the mass and the Hamiltonian occurs in the proof
+of backward uniqueness for forced critical SQG by Constantin,
+Tarfulea and Vicol~\cite[Proposition 5.7 and Appendix C]{CTV}.
+We localize both quadratic forms with a common power below the
+cutoff. This retains exact cancellation on triples above the cutoff
+and permits comparison of the quotients at different scales.
+
+Silvestre~\cite{Sil} proves finite-time breakdown for the inviscid
+periodic equation with the same velocity as \eqref{eq:sqg}.
+Xu~\cite{Xu} treats the inviscid family with velocity
+$J\nabla\Lambda^{\alpha-2}\theta$ of order $\alpha-1$ for
+$0<\alpha<1$. In both cases the scalar is transported along
+trajectories. Even very weak positive diffusion changes the
+amplitude over the duration of a compression. We quantify this
+effect for an affine drift in Section~\ref{sec:scaling}.
+Blowup for a forced generalized equation with a more singular
+velocity and no diffusion~\cite{CDLM} and forced nonuniqueness
+for dissipative SQG~\cite{MS} involve different evolution problems.
+For the unforced dissipative equation, C\'ordoba and
+Mart\'inez-Zoroa~\cite[Theorem 1.1]{CM} exhibit instantaneous
+loss in $H^a$ for $1<a<2-\beta$ with initial data in that space
+and smoothness at positive times. The endpoint here is at a
+strictly positive time after smooth initial data.
+
+The individual couplings and their constraints are described
+in~\cite[(17)]{TDS} for a family of active scalars.
+Our signed test uses an energy-dependent division of each
+coupling and a comparison with the dissipative rate at the
+receiving mode. The six frequencies and their amplitude ratios in
+Proposition~\ref{prop:net-example} come from the inviscid pump
+of Kiselev and Nazarov~\cite[Section~2]{KN}. For these data we
+compute the signed rate explicitly and show that its excess over
+damping persists for positive time on a global dissipative solution.
+
+\paragraph{Finite Sobolev growth.}
+At critical dissipation Guo and Luo~\cite[Theorem~1.1 and
+Remark~1.3]{GL} obtain large relative $H^1$ growth on the plane
+and torus and discuss the corresponding growth in $H^s$, $s>1$.
+For $0<\beta<1$ on the plane, the building blocks of C\'ordoba and
+Mart\'inez-Zoroa~\cite[Theorem~4.1]{CM} already give arbitrarily
+large finite growth from small initial $H^b$ norm for
+$1<b<2-\beta$. The point of Section~\ref{sec:shear} is the
+quantitative lower bound in a moving frequency band for a global
+nonlinear solution starting from just two fixed conjugate pairs.
+We vary their amplitudes while keeping the viscosity and the
+supercritical power fixed. The linearization around the decaying
+unit shear is related to the one studied in~\cite{LZ}.
+The perpendicular low and high waves, and their initial mixed
+coefficient, already appear in the lacunary construction of
+Misio{\l}ek and Yoneda~\cite[Theorem~2.1 and (2.3)--(2.5)]{MY}
+for failure of continuity in time at rough initial data.
+Corollary~\ref{cor:shear-waves} retains a single fast pair.
+Theorem~\ref{thm:shear-explicit} controls its global evolution.
+Proposition~\ref{prop:shear-rise} tests both axial powers of
+the monotonicity criterion using a third pair.
+
+\paragraph{Similarity profiles affine in one variable.}
+Castro and C\'ordoba~\cite[Section~2]{CC} derived an affine
+reduction of inviscid SQG on the plane. In their notation
+$\theta=x_2\partial_{x_1}f$ and $\Psi=-x_2\mathcal H f$.
+The rotation $(x,y)=(-x_2,x_1)$ gives the orientation used below
+for positive half-line vorticity. Theorem~\ref{thm:sheet} concerns
+the stationary dissipative problem in this geometry.
+For $\Theta(x,y)=x f(y)$ and $\Psi(x,y)=x g(y)$, the transport
+is $x(g f'-g'f)$. With $\mathcal H$ of symbol
+$-i\operatorname{sgn}\xi$, one has $g'=-\mathcal H f$
+at nonzero frequencies. Thus taking $\omega=-f$ gives the
+De Gregorio convention $g'=\mathcal H\omega$.
+The inviscid real-line blowup of Chen, Hou and Huang~\cite[Theorem~1]{CHH}
+has an expanding scale. In the dissipative generalized equation
+$\omega_t+a g\omega_y=g'\omega-\nu\Lambda^\beta\omega$,
+Chen~\cite[Theorems~1.1 and~1.5]{Chen} proves blowup near
+$a=1/2$ for second-order dissipation and global results for certain
+$a\le-1$. Our reduction has $a=1$. We study a shrinking scale and
+odd $f$ nonnegative for $y>0$, with a specified harmonic extension.
+Integrating a comparison of the two extensions gives a strict
+fractional dissipation estimate at a maximum of a ratio.
+The argument includes profiles of infinite energy, for which the
+normalization of the stream is part of the statement.
+
+For the opposite sign, the velocity across the affine lines is
+compressive. Theorem~\ref{thm:fisher} uses the Fisher information of
+the radial amplitude after division by the distance to the axis.
+For the inviscid De Gregorio model, Lei, Liu and
+Ren~\cite[Theorem~1.1]{LLR} control a square-root derivative for
+compactly supported data of one sign on the line or the circle.
+Chen~\cite[Theorem~2]{ChenDG} studies odd periodic vorticity under
+weighted derivative assumptions. Sun~\cite[Corollary~1.3 and
+Section~5]{Sun} treats periodic odd data with at most one change
+of weak sign on a half-period and analyzes the finite part of the
+Fisher information. In our real-line reduction the slope is odd
+before division by the distance to the axis. The resulting integral
+is finite even for a simple zero. Its transport contribution has
+a strictly positive Fourier multiplier in logarithmic radius. For
+fractional dissipation, convexity of a radial integral in the height of
+a harmonic extension gives a second sign. Together the two estimates
+give exponential decay in similarity time, including in the presence
+of arbitrary additive offsets in the transverse variable.
+
+\paragraph{Odd data on the torus.}
+We also record a comparison result that applies to the original
+periodic solution before any loss of smoothness.
+Proposition~\ref{prop:odd} propagates a signed bound by the first
+sine mode on a half period, subject to a pointwise inequality for
+the normal velocity. The proof uses the resolvent of the periodic
+Laplacian. It is related to the maximum principles for antisymmetric
+supersolutions in~\cite{JW}. In particular, the sign conclusion
+needs no estimate on the velocity.
+
+\paragraph{Organization.}
+Section~\ref{sec:eq} fixes the solution class, the trace and the
+scalings. Sections~\ref{sec:transfer} and~\ref{sec:persist} prove
+Theorem~\ref{thm:floor}. Section~\ref{sec:ladder} proves
+Theorem~\ref{thm:ladder}. Section~\ref{sec:consequences} derives
+the norm estimates and describes their extension to the plane.
+Section~\ref{sec:jump} tests strong convergence at the terminal time.
+Section~\ref{sec:global} proves the global criterion and constructs
+the examples. Sections~\ref{sec:short} and~\ref{sec:moving}
+give two proofs for rapidly varying data under different hypotheses.
+Sections~\ref{sec:profile} and~\ref{sec:fisher} treat
+the two orientations of the affine slope.
+Section~\ref{sec:odd} gives the half-period comparison.
+Section~\ref{sec:directed} keeps the signs of interactions.
+Section~\ref{sec:shear} proves the stability and amplification
+estimates for a decaying shear.
+Section~\ref{sec:formal} states the scope of the
+formal proofs. Neither the existence of a finite first singularity
+nor global regularity for every datum at one fixed supercritical
+power follows from the results below.

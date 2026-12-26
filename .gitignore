@@ -1,0 +1,17 @@
+.lake/
+.local/
+.codex/
+.codebase-memory/
+*.olean*
+*.ilean*
+*.ir
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+.DS_Store
+
+tmp/
+dist/*-lean.zip

@@ -1,0 +1,288 @@
+\section{Successive contacts at smaller cutoffs}\label{sec:ladder}
+
+We prove Theorem~\ref{thm:ladder} on the torus. In this section alone
+take $\gamma=5$ in \eqref{eq:pair}, so $Z_M=H_M$. We use
+Lemma~\ref{lem:triad} but replace \eqref{eq:gradient} by a sum of
+estimates on individual shells. Write $C$ for absolute constants
+and $C_\beta$ for constants that can also depend on $\beta$.
+These constants need not be the same at different occurrences.
+
+\subsection{A forward estimate}
+Fix $N=2^J$, put $P=\nu N^\beta$ and set
+\[
+ L=4+\frac{16}{1-2^{-\beta}} .
+\]
+We first show that the following bounds on an interval
+$[u_0,T)$ of length at least $L/P$ are impossible if
+$T<\infty$ and $\kappa>0$ is sufficiently small in terms of $\beta$.
+\begin{equation}\label{eq:one-window}
+ H_N\le\kappa^2 P^2,\qquad g_N\le\kappa P .
+\end{equation}
+Here and below all times in a forward estimate are nonnegative.
+On a shell $M/2<r\le M$ Cauchy--Schwarz gives
+\begin{equation}\label{eq:band}
+ g_M-g_{M/2}\le C\sqrt{H_M}\le C\sqrt{Y_M/M}.
+\end{equation}
+The squared constant is bounded by $\sum_{M/2<r\le M}M/r^3$.
+For $M=1$ we have $g_{M/2}=0$.
+
+Suppose \eqref{eq:one-window} holds and $1024\kappa\le1$.
+The proof of Lemma~\ref{lem:smooth} applies at $N$ with
+$A_N=P$, $B=N\kappa^2P^2$ and $h=1$. Thus, for
+$C_0=e^3(2\beta)^{-1/\beta}$, we have
+\[
+  Y_N\le C_0\kappa^2\nu^2 N^{1+2\beta}
+   \quad\text{from }u_N=u_0+P^{-1}\text{ onward}.
+\]
+Inductively suppose this last estimate holds with $N$ replaced
+by all dyadic $M$ from $N$ to $R$, on $[u_R,T)$.
+Since $Y_{2R}\le32Y_R$, \eqref{eq:band} gives
+$g_{2R}\le C_\beta\kappa\nu R^\beta$ there by geometric summation,
+including the known bound on $g_N$. Whenever
+$Y_{2R}\ge C_0\kappa^2\nu^2(2R)^{1+2\beta}$, we have
+\[
+ D_{2R}^*\ge R^\beta(Y_{2R}-Y_R)\ge R^\beta Y_{2R}/2 .
+\]
+Consequently $Y_{2R}'\le-\nu R^\beta Y_{2R}/2$ after reducing
+$\kappa$. The starting ratio to the threshold is at most $16$.
+Thus $u_{2R}=u_R+8/(\nu R^\beta)$ suffices. All these times stay
+below a common time strictly less than $T$ by the choice of $L$.
+At later times $g_r\le C_\beta\kappa\nu r^\beta$ for $r\ge N$.
+Decreasing $\kappa$ once more, \eqref{eq:high} with $m=5$
+contradicts breakdown exactly as in Lemma~\ref{lem:one}.
+
+\subsection{Two moments and their compactly supported difference}
+Fix an observation $t<T$ in the range of \eqref{eq:ladder} and
+use the coordinate $z=P(t-u)$ on the given smooth solution.
+For $0\le i\le J$ write
+\[
+ h_i(z)=\frac{H_{M_i}(a(u))}{P^2},\quad
+ y_i(z)=\frac{Y_{M_i}(a(u))}{NP^2},\quad
+ Q_i=y_i/h_i,\quad A_i=\frac{1024 g_{M_i}(a(u))}{P}.
+\]
+A prime in the rest of this proof denotes differentiation in $z$.
+By Lemma~\ref{lem:order}, the sign of dissipation and
+\eqref{eq:band},
+\begin{equation}\label{eq:rev}
+ -A_i h_i\le h_i'\le(A_i+2Q_i^\beta)h_i,\quad
+ Q_i'\ge-2A_iQ_i,\quad A_i\le C\sum_{j=i}^J\sqrt{h_j}.
+\end{equation}
+Also, by the same Jensen estimate as in Lemma~\ref{lem:smooth},
+\[
+ y_i'\ge 2y_i^{1+\beta}h_i^{-\beta}-(A_i+2\cdot2^{-\beta i})y_i.
+\]
+It follows by integrating the inequality for $y_i^{-\beta}$ that
+\begin{equation}\label{eq:unit}
+ h_i\le B,\quad A_i\le1\quad\text{on }[v,v+1]
+      \quad\Longrightarrow\quad y_i(v)\le C_0 B .
+\end{equation}
+
+Put $D_i=h_{i+1}-h_i/32$ for $i<J$. The ratio of the weights in
+$h_{i+1}$ and $h_i$ is $2$ for $r\le M_i/2$, is
+$(M_i/r)^6/32$ for $M_i/2<r<M_i$, and is $1/32$ above that.
+Thus $D_i\ge0$, and the difference vanishes termwise on $r\ge M_i$.
+In particular
+\begin{equation}\label{eq:compact-difference}
+ D_i'\le 2^{1-\beta i}D_i+A_i(h_{i+1}+h_i/32),\qquad
+ y_{i+1}\ge y_i/32 .
+\end{equation}
+For the first inequality bound the two fluxes separately by
+\eqref{eq:flux} and use $A_{i+1}\le A_i$. The dissipative terms
+are combined \emph{before} taking an upper bound. This is where
+compact support of the difference is needed.
+
+\subsection{Choosing thresholds from one observation}
+Suppose, to the contrary, that
+\begin{equation}\label{eq:smallobs}
+ \sum_{i=0}^J(1+i)\sqrt{h_i(0)}<\eps .
+\end{equation}
+We choose $0<\eps<\delta^2<1$ sufficiently small in terms of
+$\beta$, first fixing $\delta$ and then $\eps$. Set
+\[
+ B_i=\sum_{j=0}^J2^{-|i-j|}
+   \left(\frac{\delta^2}{(1+j)^4}+
+               \frac{\sqrt{h_j(0)}}{1+j}\right).
+\]
+Comparison term by term, followed by geometric summation, gives
+\begin{align}
+ \tfrac12 B_i\le B_{i+1}\le2B_i,\quad
+ \sum_{i=0}^J h_i(0)/B_i\le\eps,\quad
+ \sum_{i=0}^J(1+i)^2 B_i\le C\delta^2 .
+ \label{eq:env}
+\end{align}
+Indeed the middle bound uses the $j=i$ term, and the last uses
+$1+i\le(1+j)(1+|i-j|)$. We take $J$ large enough that
+\[
+ L+J+1<PT/2,\qquad \M(a(0))/P^2<\delta^2/(J+1)^4 .
+\]
+These choices work uniformly for the allowed $t$. The interval
+$[0,L+J+1]$ in $z$ is available. Moreover, $h_J<B_J$ throughout
+it since $M_J=1$ and $H_1$ is bounded by mass.
+
+At stage zero monitor all $h_i$, starting at $z=0$. Stop this stage
+at the first equality $h_i=B_i$, or at $L$ if earlier. Start stage
+$m\ge1$ only if the previous stage ended in equality for its first
+index $m-1$ alone. Starting at that same time, monitor $i\ge m$
+up to the first equality or for one unit of $z$, whichever comes
+first. In particular stage $m$ ends no later than $L+m$.
+We shall exclude all terminations of the procedure except successive
+equalities at the first indices.
+
+For any initial portion of this procedure, including part of an
+unfinished stage, let $D_i^\#$ denote the maximum of $D_i$ over the
+times when \emph{both} $i$ and $i+1$ have been monitored. This
+interval starts at zero. Once $i$ is dropped, keep that maximum
+fixed. Set
+\[
+ E=\sum_{i<J}D_i^\#/B_i,\qquad
+ P_m=\sup_{\text{stage }m} A_m ,
+\]
+where in $P_m$ we use only the portion under consideration. For
+unreached stages put $P_m=0$. At every time of stage $m$,
+\[
+ h_i\le 32^{-(i-m)}B_m+
+      \sum_{k=m}^{i-1}32^{-(i-1-k)}D_k^\#,\qquad i\ge m .
+\]
+After division by $B_i$, \eqref{eq:env} bounds the resulting
+geometric ratio by $1/16$, hence
+$\sum_{i\ge m}h_i/B_i\le C(1+E)$. Taking square roots in the
+original estimate and summing in $i$ gives
+\[
+ P_m\le C\left(\sqrt{B_m}+\sum_{m\le k<J}\sqrt{D_k^\#}\right).
+\]
+On summing in $m$ and applying Cauchy--Schwarz twice, we obtain
+\begin{equation}\label{eq:sum-rates}
+ \sum_m P_m\le C\delta(1+\sqrt E).
+\end{equation}
+In fact $\sum_m\sqrt{B_m}\le C\delta$ and
+$\sum_{k<J}(1+k)\sqrt{D_k^\#}\le
+(\sum_k(1+k)^2 B_k)^{1/2}\sqrt E$.
+
+Integrate \eqref{eq:compact-difference} up to each monitored
+endpoint. The exponential factor is bounded by
+$\exp(2\sup_{i\ge0}2^{-\beta i}(L+i))$. The initial terms have
+sum at most $2\eps$ after division by $B_i$, by \eqref{eq:env}.
+At a time of stage $m$ the remaining sum in the integrand is bounded by
+\[
+ \sum_{m\le i<J} A_i\frac{h_{i+1}+h_i/32}{B_i}
+     \le C P_m\sum_{i\ge m}\frac{h_i}{B_i}
+     \le C P_m(1+E).
+\]
+All terms on the left are nonnegative, so this bound applies also
+when taking the individual running maxima. It follows that
+\begin{equation}\label{eq:bootstrap}
+ E\le C_\beta\big(\eps+(1+E)\sum_m P_m\big)
+   \le C_\beta\big(\eps+\delta(1+E)(1+\sqrt E)\big).
+\end{equation}
+The factor $L$ for stage zero is included in $C_\beta$.
+The finite sum of running maxima is continuous through every
+change of stage. Since it starts at most at $2\eps$, the first
+contact argument in \eqref{eq:bootstrap} keeps it below any
+prescribed small positive constant by reducing $\delta,\eps$.
+In particular take them small enough that
+\begin{equation}\label{eq:loss}
+ E<1/128,\qquad 32E+2\sum_m P_m<\log 2,\qquad \sum_m P_m<1 .
+\end{equation}
+
+\subsection{The order of contacts}
+At any time of stage $m$, each $i>m$ satisfies
+$h_i\le (1/32+E)B_{i-1}<B_i$. Thus equality can occur only at $m$.
+If no equality occurred in stage zero, all bounds $h_i\le B_i$
+would hold on $[0,L]$. They would also hold from $t$ forward up to
+$T$. Indeed, while these bounds hold, $A_i\le C\delta$ by
+\eqref{eq:rev} and \eqref{eq:env}. The lower inequality for $h_i'$
+then prevents a first equality in the negative $z$ direction since
+$h_i(0)\le\eps B_i$ and $P(T-t)\le1$. Thus
+\eqref{eq:one-window} holds on $[t-L/P,T)$ with $\kappa=C\delta$,
+a contradiction.
+
+At the first equality $v_0\le L$, the estimate
+$Q_0(z)\le e^{2L}Q_0(v_0)$ holds for $0\le z\le v_0$.
+Fix $R=128C_0$. If $Q_0(v_0)\le2R$, \eqref{eq:rev} would imply
+\[
+ B_0=h_0(v_0)\le \eps B_0\exp\big(L(1+2(2Re^{2L})^\beta)\big).
+\]
+Take $\eps$ small enough to exclude this. Only this first step
+uses smallness to force a large quotient.
+
+Suppose stage $m<J$ has ended at $v_m$ with $Q_m(v_m)>R$.
+At the start of the next stage \eqref{eq:compact-difference} gives
+\[
+ y_{m+1}(v_m)\ge B_m Q_m(v_m)/32,\qquad
+ Q_{m+1}(v_m)\ge \frac{Q_m(v_m)}{1+32D_m^\#/B_m}.
+\]
+If the stage lasted a unit with no contact, \eqref{eq:unit} would
+give $y_{m+1}(v_m)\le C_0 B_{m+1}\le2C_0 B_m$, which is impossible.
+At the next contact $v_{m+1}$ we have
+\[
+ Q_{m+1}(v_{m+1})\ge Q_m(v_m)
+       \exp(-32D_m^\#/B_m-2P_{m+1}).
+\]
+The combined loss is less than a factor of two by \eqref{eq:loss}.
+This forces successive contacts through index $J$, contradicting
+the mass bound there. Thus \eqref{eq:smallobs} fails. For each
+fixed $J$ all the moments $H_{M_i}$ pass to the trace by their
+decaying weights, proving \eqref{eq:ladder} also at $T$.
+
+\subsection{Shell weights and strictness}
+For $0\le j\le J$ let $b_j^2=\sum_{M_j/2<r\le M_j}r^4|a_k|^2$
+and put $b_*^2=N^5\sum_{r>N}r^{-1}|a_k|^2$. The relative weight
+in $H_{M_i}$ on shell $j$ is bounded by $32\,2^{-|i-j|}$, since
+it is $r/M_i$ below $M_i$ and $(M_i/r)^5$ above $M_i$.
+The far tail contributes exactly $2^{-5i}b_*^2$. Taking square
+roots and summing geometric series yields
+\begin{equation}\label{eq:rough}
+ \sum_{i=0}^J(1+i)\sqrt{H_{M_i}}
+   \le C\Big(b_*+\sum_{j=0}^J(1+j)b_j\Big).
+\end{equation}
+Cauchy--Schwarz gives a lower bound for
+$b_*^2+\sum_j w_j b_j^2$ with any positive weights for which
+$\sum_{j\ge0}(1+j)^2/w_j<\infty$, the constant depending on this
+sum and $\beta$. Taking $w_j=(1+j)^{3+\alpha}$ proves
+\eqref{eq:logfloor} and completes the proof of
+Theorem~\ref{thm:ladder}. The choice
+$w_j=(1+j)^3\log(2+j)^{1+\alpha}$ also works.
+
+A useful consequence for a single, possibly varying, witness index is
+\begin{equation}\label{eq:max-ladder}
+ \max_{0\le i\le J}(16+i)^{10} H_{M_i}(a(t))
+       \ge c_\beta'\nu^2 N^{2\beta} .
+\end{equation}
+It also follows immediately from \eqref{eq:ladder} by summability
+of $(1+i)/(16+i)^5$. The same relative weight calculation gives
+the version of \eqref{eq:logfloor} with exponent ten from
+\eqref{eq:max-ladder}, since $(16+i)/(1+j)\le16(1+|i-j|)$.
+
+We give an example separating even this last bound from the
+collection of all the fixed powers in Theorem~\ref{thm:floor}.
+Take $\beta=3/4$ and a real, mean-zero spectrum supported on
+$(\pm 2^{13x},0)$ for $x=1,2,4,8,\ldots$, with total squared mass
+$2^{-22x}x^{-12}$ on each pair, shared equally and with positive
+coefficients. This is an absolutely summable spectrum.
+Write $N=2^J$, $\gamma=4-\sigma$ with $0<\sigma<3/2$.
+For $13x\le J\le26x$, the pairs at $x$ and $2x$ give
+\[
+ N^{-e}U_N\ge
+ x^{-12}2^{(21/2)x-(3/2-\sigma)(J-13x)}
+ +(2x)^{-12}2^{21x-(7/2)(26x-J)} .
+\]
+The larger exponent is bounded below by a positive multiple of
+$x$ depending on $\sigma$. Indeed for $J\le20x+\sigma x$ the
+first exponent is at least $(11/2)\sigma x$, and for larger $J$
+the second is at least $(7/2)\sigma x$. Thus every fixed power
+even gives $N^{-e}U_N\to\infty$.
+
+In contrast, take $J=20x$. After division by $N^{3/2}$, the
+two parts of the left side of \eqref{eq:logfloor} with exponent
+ten are
+\[
+ \sum_{y\le x} \frac{2^{-30(x-y)}(1+20x-13y)^{10}}{y^{12}},
+ \qquad
+ \sum_{y\ge2x}\frac{2^{-35(y-2x)}}{y^{12}},
+ \qquad y=1,2,4,\ldots .
+\]
+The first is $O(x^{-2})$ by separating $y=x$ from $y\le x/2$,
+and the second is $O(x^{-12})$. Both tend to zero. Hence the
+spectrum cannot be a singular terminal trace. This comparison
+is solely between the observation inequalities.
+

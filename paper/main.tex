@@ -1,0 +1,102 @@
+% Copyright (c) 2026 Jianuo Xu. Licensed under CC BY 4.0.
+\documentclass[11pt,reqno,letterpaper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb}
+\usepackage[letterpaper,margin=1.15in,headheight=14pt,headsep=18pt]{geometry}
+\usepackage{microtype,booktabs}
+\usepackage[svgnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=DarkSlateGray,urlcolor=MidnightBlue,
+  pdfauthor={Jianuo Xu},pdftitle={Terminal spectra and large global solutions for supercritical dissipative SQG}]{hyperref}
+\usepackage{bookmark}
+\numberwithin{equation}{section}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\wh}{\widehat}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\shear}{\mathcal A}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\Lo}{\mathcal L}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Oh}{\mathcal O}
+\newcommand{\Lie}{\mathcal R}
+\newcommand{\half}{\tfrac12}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Lip}{Lip}
+\renewcommand{\arraystretch}{1.12}
+\allowdisplaybreaks[2]
+\raggedbottom
+\setlength{\emergencystretch}{1.4em}
+\title[Terminal spectra for supercritical SQG]{Terminal spectra and large global solutions\\ for supercritical dissipative SQG}
+\author{Jianuo Xu}
+\date{26 December 2026}
+\subjclass[2020]{35Q35, 35B44, 35B65, 76D03}
+\keywords{Surface quasi-geostrophic equation, critical regularity, spectral transfer, weak trace}
+\thanks{\copyright\ 2026 Jianuo Xu. Distributed under the Creative Commons Attribution 4.0 International License.}
+\begin{document}
+\begin{abstract}
+For unforced supercritical dissipative SQG on the square torus we prove a
+necessary spectral condition at a finite first loss of smoothness.
+A truncated Hamiltonian has a uniform lower bound at every sufficiently
+large dyadic cutoff throughout a final interval, including on the weak
+terminal trace. Tracking successive contacts at smaller cutoffs gives
+a stronger inequality with a logarithmic weight on the low frequencies.
+The estimates imply logarithmic growth of the squared
+critical Sobolev norm and divergence even after certain logarithmic
+weakenings. A separate comparison detects possible loss of energy at
+the endpoint. We also give an initial-data criterion for global regularity
+around the lowest eigenspace. It permits arbitrarily large amplitude
+and arbitrarily large critical Sobolev tails in data that generate new
+Fourier modes. For compressed profiles $A F(x,Ky)$ of Gevrey
+order $1/\gamma$ we obtain global smoothness up to amplitudes
+$c\nu K^{\beta+\gamma-1}$, including profiles with a nonzero
+vertical average and small perturbations of the full period.
+We also give a signed transfer test for a first loss of smoothness.
+In a family of global solutions near a decaying shear, both the
+integrated excess transfer and the amplification factor of each
+fixed homogeneous Sobolev norm of order greater than $5/2$ can
+be arbitrarily large on short time intervals.
+Here $\nu\Lambda^\beta$ is the dissipation.
+On the plane we exclude two classes
+of affine similarity profiles. A weighted Fisher information estimate
+also rules out time-dependent compressive slopes with bounded information
+along a sequence of times going to the infinite past.
+We specify which results have been formalized in Lean~4.
+The existence of a singular solution and global regularity for arbitrary
+smooth data remain open in this work.
+\end{abstract}
+\maketitle
+\input{introduction}
+\input{equation}
+\input{transfer}
+\input{persistence}
+\input{ladder}
+\input{consequences}
+\input{jump}
+\input{global}
+\input{oscillatory}
+\input{moving}
+\input{sheet}
+\input{fisher}
+\input{odd}
+\input{directed}
+\input{shear}
+\input{verification}
+\input{references}
+\end{document}

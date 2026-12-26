@@ -1,0 +1,27 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PeriodicSQG.alternative",
+    "PeriodicSQG.stability",
+    "PeriodicSQG.largeData",
+    "PeriodicSQG.allPowers",
+    "PeriodicSQG.shells",
+    "PeriodicSQG.logarithmic",
+    "PeriodicSQG.adaptive",
+    "PeriodicSQG.oscillatory",
+    "PeriodicSQG.fastTransfer",
+    "PeriodicSQG.oddComparison",
+    "PeriodicSQG.directedTransfer",
+    "PeriodicSQG.transientTransfer",
+    "PeriodicSQG.shearStability",
+    "PeriodicSQG.shearWaves",
+    "PeriodicSQG.shearRise"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

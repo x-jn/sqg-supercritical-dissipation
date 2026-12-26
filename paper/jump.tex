@@ -1,0 +1,273 @@
+\section{Can mass be lost at the terminal time?}\label{sec:jump}
+
+This section is independent of Theorem~\ref{thm:floor}. We work on
+the torus and assume only a smooth solution on $[0,T)$ with $T$
+positive and finite. Write $b=\theta_T$ in physical space.
+By weak convergence a failure of strong $L^2$ convergence is
+equivalent to a positive gap
+\begin{equation}\label{eq:jump}
+ \lim_{t\uparrow T}\norm{\theta(t)}_2-\norm b_2>0 .
+\end{equation}
+This question concerns the endpoint of the classical path. Energy
+equality criteria for weak solutions, for instance
+\cite[Theorem 1.3]{Dai}, can instead use spacetime hypotheses.
+
+\begin{prop}[Trace tests for strong convergence]\label{prop:jump}
+Set $p=2+1/\beta$ and $\sigma=(1-\beta)/(1+2\beta)$.
+Either of the following conditions on $b$ suffices for strong
+$L^2$ convergence as $t\uparrow T$.
+\begin{enumerate}
+\item For some $0\le\alpha\le1-\beta$ with $b\in C^\alpha$
+(use $L^\infty$ at $\alpha=0$), put $d=1-\alpha$ and
+$X_N=\sum_{r>N}|\wh b(k)|^2/r$. Assume
+\begin{equation}\label{eq:jump-test}
+ \sum_{N\ {\rm dyadic}} (1+N^{d/\beta}X_N)^{-\beta}=\infty .
+\end{equation}
+\item For a smooth dyadic decomposition $(\Delta_j)$, assume
+\begin{equation}\label{eq:jump-avg}
+ \liminf_{m\to\infty}
+ \frac{\sum_{j=0}^m 2^{\sigma p j}\norm{\Delta_j b}_p^p}
+      {m^{1+1/\beta}}<\infty .
+\end{equation}
+\end{enumerate}
+In particular $B^{(1-\beta)/(2\beta)}_{2,\infty}$ suffices,
+as does the bound
+$\sup_j 2^{\sigma j}\norm{\Delta_j b}_{L^{p,\infty}}<\infty$
+with weak $L^p$ on each block. For $\beta=3/4$ these give respectively
+the index $1/6$ and the pair $(\sigma,p)=(1/10,10/3)$.
+\end{prop}
+
+\subsection{A short comparison interval}
+Choose a real radial cutoff $\chi$ equal to one on the unit ball,
+vanishing outside the ball of radius two, with $0\le\chi\le1$.
+Use $S_L=\chi(D/L)$ in multiplier notation and
+$\Delta_j=S_{2^j}-S_{2^{j-1}}$ for $j\ge0$.
+These blocks sum to the identity on mean-zero periodic functions.
+With $\operatorname{dist}$ the torus distance, define
+\[
+ P_{j,a}f(x)=\sup_y
+ \frac{|f(y)|}{(1+2^j\operatorname{dist}(x,y))^a},\quad
+ D_j f=2^jP_{j,a}\Delta_jf,\quad
+ \mathcal G(f)=\Big\|\sum_{j\ge0}D_j f\Big\|_\infty ,
+ \qquad a=7/4 .
+\]
+Here $D_j$ in this section acts on a function and is unrelated to
+the dissipative sums of Section~\ref{sec:eq}.
+
+\begin{lem}\label{lem:flex}
+Let $K$ run through a geometric sequence tending to infinity.
+Suppose $g_K$ are smooth real mean-zero functions converging to $b$
+in $L^2$ with $\mathcal G(g_K)\le C K$. If \eqref{eq:jump} holds,
+then with $Z_K^*=\norm{b-g_K}_{\dot H^{-1/2}}^2$,
+\begin{equation}\label{eq:flex}
+ \sum_K (1+K^{1/\beta}Z_K^*)^{-\beta}<\infty .
+\end{equation}
+\end{lem}
+
+\begin{proof}
+Set $\tau=T-t$, $L=K^{1/\beta}$, and introduce the comparison
+\begin{equation}\label{eq:compare}
+ h_\tau=u_h\cdot\nabla h+\nu\Lambda^\beta S_L h,\qquad h(0)=g_K,
+ \qquad u_h=J\nabla\Lambda^{-1}h .
+\end{equation}
+The growing multiplier has finite frequency support and norm at
+most $2^\beta\nu K$ on $L^2$. For fixed $K$ the ordinary smooth
+local construction of Section~\ref{sec:eq} applies by adding a
+bounded linear term. We will use a common $c_0>0$ such that
+for $0\le\tau\le c_0/K$,
+\begin{equation}\label{eq:short}
+ \mathcal G(h)\le C'K,\quad
+ \norm{\nabla h}_\infty+\norm{\nabla u_h}_\infty\lesssim\mathcal G(h),
+ \quad \norm h_2\le e^{2^\beta\nu K\tau}\norm{g_K}_2 .
+\end{equation}
+
+We detail the uniform estimate. The periodic kernels of a smooth
+annular multiplier at scale $2^j$ have bounded $L^1$ norm with
+weight $(1+2^j\operatorname{dist}(x,0))^a$. This follows by
+periodizing the rescaled Schwartz kernel. A derivative costs a
+factor $2^j$, and the velocity multiplier on the annulus costs a
+constant. The triangle inequality for distance shows that convolution
+with any such kernel is bounded under $P_{j,a}$ with the same
+weighted kernel norm. These facts give the middle bound in
+\eqref{eq:short}. The last bound follows by testing with $h$.
+
+Let $G=\mathcal G(h)$, $h_m=\Delta_m h$, $u_i=\Delta_i u_h$ and
+$R_j=[\Delta_j,u_h\cdot\nabla]h$. We claim
+\begin{equation}\label{eq:comm-loc}
+ \sup_x\sum_j 2^j P_{j,a}R_j(x)\lesssim G^2 .
+\end{equation}
+Split the velocities at $i=j-M$ for a fixed sufficiently large
+integer $M$. The low part couples only to $|m-j|\le C$.
+Its difference across the kernel of $\Delta_j$ is bounded by
+$C G$ times the distance. This gains $2^{-j}$ in the kernel
+integral, so its contribution at $j$ is bounded by
+$C G\sum_{|m-j|\le C}D_m h(x)$.
+For $i\ge j-M$ the unprojected term costs $CG D_j h(x)$
+because $\sum_{i\ge j-M}\norm{u_i}_\infty\le C2^{-j}G$.
+In the projected term with $|i-j|\le M$, use
+$\norm{\nabla h}_\infty\le CG$ and
+$P_{j,a}u_i\le C2^{-i}D_i h$.
+For $i>j+M$ only $|m-i|\le C$ occur. Move the derivative to
+the output by incompressibility. Use $\norm{h_m}_\infty\le C2^{-i}G$
+and $P_{j,a}u_i\le C2^{a(i-j)}2^{-i}D_i h$.
+The bound per pair is $CG\,2^{-(2-a)(i-j)}D_i h(x)$.
+Its geometric sum proves \eqref{eq:comm-loc}.
+
+The band multiplier for $\Lambda^\beta S_L$ has rescaled derivatives
+bounded by $C 2^{\beta j}$ and vanishes when $2^j>4L$.
+It contributes at most $C\nu K G$ in the same estimate.
+Transport the block equation along the flow of $-u_h$.
+Both the flow and its inverse distort distances by a factor at
+most $\exp(C\int G)$ over the relevant time interval. Comparing
+two transported points in the definition of $P_{j,a}$ gives
+\[
+ G(\tau)\le e^{C\int_0^\tau G}G(0)+
+ C\int_0^\tau e^{C\int_v^\tau G}(G(v)^2+\nu K G(v))\dd v .
+\]
+The sum is continuous on smooth intervals by uniform rapid decay.
+A first doubling argument with a bound twice the prescribed initial
+upper bound gives \eqref{eq:short}. To justify continuation over
+this interval, differentiating the transport equation $m$ times
+gives an $H^m$ energy bound with coefficient $C_m(G+\nu K)$.
+Indeed the undifferentiated transport cancels. For $1\le l\le m$
+use the Gagliardo--Nirenberg inequality between $\nabla u_h$ in
+$L^\infty$ and $\nabla^m u_h$ in $L^2$, with interpolation
+parameter $(l-1)/(m-1)$, to estimate $\nabla^l u_h$.
+Use the complementary parameter for $\nabla^{m-l+1}h$.
+Hölder's inequality and the $H^m$ bound for the velocity operator
+give the claim for $m\ge3$.
+
+Now let $w=\theta(T-\tau)-h$, $z=\norm w_{\dot H^{-1/2}}^2$.
+The trace argument implies continuity of $z$ at zero with value $Z_K^*$.
+In testing the difference equation by $\Lambda^{-1}w$, the term
+$u_w\cdot\nabla\theta$ disappears by integration by parts and
+$u_w\cdot\nabla\Lambda^{-1}w=0$.
+Transport by $u_h$ contributes at most $C\norm{\nabla u_h}_\infty z$.
+To verify this last bound, freeze $u_h$ at the given time.
+Composition with its volume-preserving flow for time $v$ has
+$L^2$ norm one and $\dot H^1$ norm bounded by
+$e^{|v|\norm{\nabla u_h}_\infty}$. Interpolation on the mean-zero
+Hilbert scale and duality give a bound
+$e^{|v|\norm{\nabla u_h}_\infty/2}$ in $\dot H^{-1/2}$.
+Differentiate the squared-norm bounds at zero from both sides.
+
+By interpolation the reverse dissipation on $w$ costs at most
+$2\nu\norm w_2^{2\beta} z^{1-\beta}$.
+For the residual $\nu\Lambda^\beta(1-S_L)h$ we need a bound in
+$\dot H^{-1/2}$. If $\beta\le1/2$ it is at most
+$C L^{\beta-1/2}\norm h_2$. For $\beta>1/2$ use
+$C L^{\beta-3/2}\norm{\nabla h}_2\le C L^{\beta-1/2}$ by
+\eqref{eq:short} and $K\le L$. Consequently
+\[
+ z'\le C K z+C z^{1-\beta}+C L^{\beta-1/2}\sqrt z .
+\]
+After multiplying by $e^{-CK\tau}$, integrate and bound the last two
+terms by the corresponding powers of $\max_{0\le v\le\tau}z(v)$.
+Young's inequality absorbs half of this maximum, leaving
+\begin{equation}\label{eq:z}
+ z\le C(Z_K^*+\tau^{1/\beta}+\tau^2 L^{2\beta-1})
+ \le C'(Z_K^*+K^{-1/\beta})=:V_K .
+\end{equation}
+
+Let $\delta>0$ be the gap in \eqref{eq:jump}.
+Choose $c\in(0,c_0]$ small enough that $\norm w_2\ge\delta/2$
+on $0<\tau\le c/K$ for large $K$, by \eqref{eq:short}.
+In addition, $h$ converges weakly to $b$ uniformly on these
+shrinking intervals. In fact every fixed mode has bounded time
+derivative there by \eqref{eq:ode} with reversed signs and
+the bounded cutoff symbol, and $g_K\to b$ in $L^2$.
+It follows by keeping a fixed finite set of modes and then enlarging
+it that for any $R_K\to\infty$,
+\[
+ \limsup_{K\to\infty}\sup_{0\le\tau\le c/K}
+ \norm{P_{>R_K}h}_2^2\le (e^{2^{\beta+1}\nu c}-1)\norm b_2^2 .
+\]
+Here $P_{>R}$ is sharp projection to $|k|>R$.
+Decrease $c$ so the right side is less than $\delta^2/256$.
+Take $R_K=\delta^2/(64V_K)$. By \eqref{eq:z} the low part of
+$w$ has norm at most $\delta/8$. Thus the high part of $\theta$
+has norm at least $\delta/4$ for large $K$, giving
+$\norm{\theta(T-\tau)}_{\dot H^{\beta/2}}^2\gtrsim V_K^{-\beta}$.
+If consecutive $K$ have ratio $\lambda>1$, integrate on the disjoint
+intervals $c/(\lambda K)<\tau\le c/K$ and use \eqref{eq:balances}.
+This proves \eqref{eq:flex}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:jump}]
+For \eqref{eq:jump-test} take $K=N^d$ and $g_K=S_N b$.
+The sum of the block bounds $C2^{(1-\alpha)j}$ up to $2^j\le4N$
+is $O(K)$, and $Z_K^*\le X_N$. Apply Lemma~\ref{lem:flex}.
+If $b\in B^{(1-\beta)/(2\beta)}_{2,\infty}$, use $\alpha=0$.
+Geometric summation gives $X_N=O(N^{-1/\beta})$.
+
+For \eqref{eq:jump-avg} put $b_j=\Delta_j b$ and $a_0=3/4$.
+Let
+\[
+ F_i(x)=2^i P_{i,a_0} b_i(x),\qquad B_j(x)=\sum_{i\le j}F_i(x).
+\]
+Take real even smooth annular multipliers $Q_j$ equal to one
+on the support of the corresponding blocks, with uniformly bounded
+overlap. For $K=2^k$ use the trigonometric polynomial
+\[
+ g_K=\sum_{0\le j\le k/\beta} Q_j
+         \big(b_j\mathbf1_{\{B_j\le K\}}\big).
+\]
+For each fixed $j$ the indicator eventually equals one everywhere.
+Bounded overlap and $\sum\norm{b_j}_2^2<\infty$ give $g_K\to b$
+in $L^2$ and
+\begin{equation}\label{eq:clip}
+ Z_K^*\lesssim K^{-1/\beta}\norm b_2^2+
+   \sum_{j\le k/\beta}2^{-j}\int |b_j|^2\mathbf1_{\{B_j>K\}}.
+\end{equation}
+
+If $B_j(y)\le K$ then
+$B_j(x)\le(1+2^j\operatorname{dist}(x,y))^{a_0}K$.
+It follows that
+\[
+ 2^jP_{j,a}(b_j\mathbf1_{\{B_j\le K\}})(x)
+ \le C F_j(x)(1+B_j(x)/K)^{-4/3}.
+\]
+Indeed the excess exponent in the distance weight is
+$(a-a_0)/a_0=4/3$. Sum the right hand side by comparison with
+$\int_0^\infty(1+t/K)^{-4/3}\dd t$ on intervals between consecutive
+partial sums. The multipliers $\Delta_i Q_j$ vanish unless
+$|i-j|\le C$ and have uniformly bounded weighted kernel norms.
+Hence $\mathcal G(g_K)\lesssim K$ as required.
+
+We have $\norm{F_i}_p\lesssim2^i\norm{b_i}_p$.
+To check this, use $b_i=Q_i b_i$ and Jensen's inequality for the
+absolute kernel, bounding $|b_i(y)|^p$ by the convolution of
+$|b_i|^p$ with $C_M2^{2i}(1+2^i\operatorname{dist}(y,0))^{-M}$.
+Divide by $(1+2^i\operatorname{dist}(x,y))^{a_0p}$ and take the
+supremum in $y$. The resulting kernel is bounded by the same
+expression centered at $x$ with exponent $a_0p>2$, and so has
+bounded integral.
+
+Let $v_j=2^{\sigma j}\norm{b_j}_p$. Multiply \eqref{eq:clip}
+by $2^{k/\beta}$ and sum for $n\le k<2n$.
+The sum of $2^{k/\beta}$ over $2^k<B_j$ is at most $C B_j^{1/\beta}$.
+Consequently
+\begin{align*}
+ \sum_{n\le k<2n}2^{k/\beta}Z_{2^k}^*
+ &\lesssim n+\sum_{j\le2n/\beta}2^{-j}\int |b_j|^2 B_j^{1/\beta}\\
+ &\lesssim n+\sum_{j\le2n/\beta}v_j^2
+       \left(\sum_{i\le j}2^{-(1-\sigma)(j-i)}v_i\right)^{p-2}\\
+ &\lesssim n+\sum_{j\le2n/\beta}v_j^p .
+\end{align*}
+We used Hölder's inequality, $p-2=1/\beta$ and
+$1+2\sigma=(1-\sigma)/\beta$, then the sequence Hölder and Young
+inequalities. If a jump occurs, convexity of
+$x\mapsto(1+x)^{-\beta}$ and \eqref{eq:flex} imply
+\[
+ \sum_{n\ {\rm dyadic}}n
+    \left(1+\frac1n\sum_{j\le2n/\beta}v_j^p\right)^{-\beta}<\infty .
+\]
+For every large $m$ choose the largest dyadic $n\le\beta m/2$.
+Along the sequence in \eqref{eq:jump-avg} the corresponding terms
+are bounded below away from zero, a contradiction.
+
+Finally, the weak $L^p$ hypothesis bounds the distribution function
+of $|b_j|$ by $\min(1,C2^{-\sigma pj}t^{-p})$. Integrating up to
+the uniform bound $C\norm b_\infty$ gives $v_j^p\le C(1+j)$.
+Since $1+1/\beta>2$, this suffices in \eqref{eq:jump-avg}.
+\end{proof}

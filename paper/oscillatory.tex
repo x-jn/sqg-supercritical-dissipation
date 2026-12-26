@@ -1,0 +1,142 @@
+\section{A Fourier estimate for a short vertical period}\label{sec:short}
+
+Here we give an explicit criterion that already gives growing
+amplitudes for a fixed two-dimensional shape. The next section
+allows a large vertical average. The first argument keeps all
+multipliers diagonal in the physical Fourier variables.
+
+Let $L\ge2$ be an integer and restrict the Fourier support to
+$\mathcal G_L=\Z\times L\Z$. Set
+\[
+ d_k=1+|k_1|+|k_2|/L,\qquad
+ V_k(u)=
+ \begin{cases}
+  (L+d_k)^2 d_k^4 & k_2=0,\\
+  (d_k+u)d_k^5 & k_2\ne0 .
+ \end{cases}
+\]
+A mode with $k_2=0$ will be called a mean mode.
+
+\begin{prop}[An explicit bound]\label{prop:short}
+Let $P=\nu L^\beta$. If a smooth real mean-zero datum has support in
+$\mathcal G_L$ in frequency space and
+\begin{equation}\label{eq:short-input}
+                 \sum_k e^{d_k}V_k(1)|a_k(0)|<2^{-48}P ,
+\end{equation}
+then its solution is smooth for all time.
+\end{prop}
+
+\begin{lem}\label{lem:short-symbol}
+If $p,q\in\mathcal G_L$, $u\ge1$, $D=d_p+d_q$ and
+$b(p,q)=(Jp\cdot q)/|p|$ with $b(0,q)=0$, then
+\begin{equation}\label{eq:short-symbol}
+ V_{p+q}(u)|b(p,q)+b(q,p)|
+ \le 2^{20}(u^{-1}+L^{-1})D V_p(u)V_q(u).
+\end{equation}
+\end{lem}
+\begin{proof}
+Write $d=d_p$, $e=d_q$. If $p$ is a non-mean mode then
+$|b(p,q)|\le2de$ by $|p|\ge L$.
+First take two non-mean inputs with $d\ge e$.
+For a non-mean output, $V_{p+q}\le 64d^5(d+u)$.
+Use $V_q\ge ue^5$ to obtain the bound. For a mean output use
+$V_{p+q}\le2D^6+2L^2D^4$. The first term is treated as above.
+For the second, $p_2=-q_2\ne0$, and hence
+\[
+ |b(p,q)+b(q,p)|
+ =\frac{|p_2|\,|p_1+q_1|\,|p_1^2-q_1^2|}
+          {|p|\,|q|(|p|+|q|)}
+ \le D^3/L^2 .
+\]
+The resulting $2D^7$ is at most $256d^7$, and
+$V_pV_q\ge d^6u e^5$.
+
+For $p$ mean and $q$ non-mean the symbol sum is bounded by $Le+d$.
+If $d\le e$ use $V_{p+q}\le64V_q$ and $V_p\ge L^2$.
+If $d\ge e$, divide $64d^5(d+u)(Le+d)$ by $V_pV_q$.
+For the term with $d$ in $d+u$ use
+$V_p\ge Ld^5,\ V_p\ge d^6,\ V_q\ge ue^5$.
+For the term with $u$ use $V_p\ge L^2d^4,\ V_p\ge Ld^5$
+and the same bound for $V_q$. These contributions are at most
+$128d/u$ and $128d/L$, respectively. The symbol of two mean inputs
+vanishes.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:short}]
+Use Fourier boxes as in Section~\ref{sec:eq}. The lattice is
+invariant because it is closed under addition and the finite system
+has unique solutions. On $[0,t_*]$ define
+\[
+ \begin{split}
+ t_*&=24P^{-1}\log L,\qquad u=e^{Pt/4},\\
+ \rho&=1+(u^{-1}-1)/16-Pt/(64L),\\
+ W_k&=e^{\rho d_k}V_k(u),\qquad
+ D_k=P(u^{-1}+L^{-1})d_k/256 .
+ \end{split}
+\]
+Then $\rho\ge1/2$ and $\rho' d_k=-4D_k$. On non-mean modes
+the logarithmic derivative of $V_k$ is at most $P/4\le\nu |k|^\beta/4$.
+Consequently $W_k'\le(\nu |k|^\beta-2D_k)W_k$ for all modes of
+the sublattice. Put $E=\sum W_k|a_k|$, $G=\sum D_kW_k|a_k|$.
+By Lemma~\ref{lem:short-symbol} and $d_{p+q}\le d_p+d_q$,
+\[
+ 2^{-48}P\,W_{p+q}|b(p,q)+b(q,p)|
+             \le (D_p+D_q)W_pW_q .
+\]
+Pairing the two input orders, with the factor $1/2$, bounds the
+advective contribution by $GE/(2^{-48}P)$. At a first contact
+$E=2^{-48}P$ the derivative would thus be at most $-G<0$.
+To justify this at a vanishing coefficient, take the linear minorant
+of each norm given by its direction at contact, choosing zero at a
+zero coefficient. The weighted sum of these minorants touches the
+same level from below and its derivative satisfies the displayed
+bounds. This proves $E\le2^{-48}P$ throughout the interval.
+
+
+We have $(1+|k|)^3\le L^3 V_k(u)$ since $d_k\ge1$. Thus the
+order-three norm is uniformly bounded on $[0,t_*]$. At $t_*$,
+$u=L^6$ and
+\[
+ L(1+|k|)^5\le V_k(L^6)
+\]
+on both parts of the lattice. Indeed $1+|k|\le Ld_k$ on all modes,
+and $1+|k|=d_k$ on mean modes. By the compactness argument of
+Section~\ref{sec:eq} and passage to the limit in finite sums,
+the actual solution exists through $t_*$ with
+$E_5^{1/2}(t_*)\le 2^{-48}P/L\le2^{-48}\nu$.
+For completeness, $g_\infty\le4 E_5^{1/2}$ by summing $|k|^{-8}$
+over the $8n$ points of maximum coordinate norm $n$.
+Estimate~\eqref{eq:high} with $C_5=4096$ keeps $E_5^{1/2}$ below
+$2^{-30}\nu$ thereafter and gives continuation.
+\end{proof}
+
+\begin{cor}\label{cor:two-fast}
+Let $L\ge2$ be an integer and $d(j,m)=1+|j|+|m|$. Suppose a smooth real profile $F$ has
+$\wh F(j,0)=0$ for all $j$ and
+\begin{equation}\label{eq:shape}
+ \sum_{j,m} (d(j,m)+1)d(j,m)^5 e^{d(j,m)}|\wh F(j,m)|\le M,
+ \qquad M\ge1.
+\end{equation}
+Then $A F(x,Ly)$ gives a global smooth solution whenever
+$|A|\le \nu L^\beta/(2^{50}M)$. In particular, with
+\[
+          \theta_0=2A\cos(Ly)+2A\cos(x+2Ly)
+\]
+the range $0<|A|\le c\nu L^\beta$ works with an absolute $c>0$.
+In this range the mode $(1,3L)$ is initially absent and
+$|a_{(1,3L)}(t)|>A^2t/2$ for all sufficiently small $t>0$.
+\end{cor}
+
+\begin{proof}
+Under the integer covering each label $(j,m)$ contributes
+$A\wh F(j,m)$ at $(j,Lm)$ and nowhere else. The map is injective,
+so \eqref{eq:shape} implies \eqref{eq:short-input}. For the
+two cosines use the same finite $M$ for every $L$. The two
+positive input modes in the two possible orders give
+\[
+ \dot a_{(1,3L)}(0)=-A^2\left(1-\frac{L}{\sqrt{1+4L^2}}\right).
+\]
+These are the only contributions, and the derivative has magnitude
+strictly greater than $A^2/2$.
+\end{proof}
+

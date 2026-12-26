@@ -1,0 +1,172 @@
+\section{Counting scales and weakening the endpoint norm}\label{sec:consequences}
+
+Set $z_j=2^{-ej}U_{2^j}$. For $r=2^x$ its weight divided by
+$r^{2s}$ is exactly
+\begin{equation}\label{eq:kernel}
+ K_j(x)=
+ \begin{cases}
+  2^{-e(j-x)},&x\le j,\\
+  2^{-(2s+1)(x-j)},&x>j .
+ \end{cases}
+\end{equation}
+In particular $z_j\le C\sum_i 2^{-\delta|i-j|}d_i^2$ for
+$\delta=\min(e,2s+1)>0$. For every $q>0$ this implies
+\begin{equation}\label{eq:convolution}
+ \sum_j z_j^{q/2}\le C_q\sum_i d_i^q .
+\end{equation}
+For $q\ge2$ use Young's inequality for sequences. For $q<2$ raise
+the summands separately to the power $q/2$ and sum the resulting
+geometric series.
+
+\begin{proof}[Proof of Corollary~\ref{cor:growth}]
+Take any large integer $m$ with $\nu2^{\beta m}(T-t)\le K$,
+including $t=T$, and assume $t\ge T/2$. For
+$j\le m/(2(2s+1))$ the contribution of $r\ge2^m$ to $z_j$ is at most
+\[
+ 2^{(2s+1)j-m}\M(a(0))\le 2^{-m/2}\M(a(0)).
+\]
+For all large $m$ the field truncated to $r<2^m$ therefore gives
+$z_j\ge c/2$ at each such $j$ above the entry index in
+Theorem~\ref{thm:floor}. Apply \eqref{eq:convolution} to this
+truncation. With $c_q>0$ and $m_0$ independent of $t$ we get
+\begin{equation}\label{eq:linear}
+ \sum_{i<m}d_i(a(t))^q\ge c_q m
+ \quad(m\ge m_0,\ \nu2^{\beta m}(T-t)\le K).
+\end{equation}
+Taking the largest allowed $m$ gives \eqref{eq:qrate}.
+For decreasing nonnegative $b_i$ write the weighted sum through
+$m-1$ as $b_{m-1}$ times the unweighted partial sum plus the
+partial sums of lengths $n<m$ multiplied by $b_{n-1}-b_n$.
+Discard lengths less than $m_0$ and apply \eqref{eq:linear}.
+The result is at least $c_q\sum_{i=m_0}^{m-1}b_i$.
+For any requested lower bound we can now fix $m$ and take $t$
+sufficiently late. Increasing the observation cutoff preserves the
+bound. This proves both statements in \eqref{eq:weighted}.
+At $T$ the condition $d_i\to0$ contradicts \eqref{eq:linear}
+by Ces\`aro averaging.
+\end{proof}
+
+\begin{prop}[Two explicit rates]\label{prop:rates}
+With $3/4\le\beta<1$, $\gamma=3$ and $c$ as in
+\eqref{eq:constants}, for all sufficiently late regular times of
+a solution with $T<\infty$ one has
+\begin{align}
+ \sum r^{2s}|a_k(t)|^2
+  &\ge \frac{c}{64\log2}\log\frac1{T-t},\label{eq:log}\\
+ \sum \frac{r^{2s}}{1+\log(1+r)}|a_k(t)|^2
+  &\ge \frac{c}{37}\log\log\frac1{T-t}.\label{eq:loglog}
+\end{align}
+\end{prop}
+\begin{proof}
+Here $e\ge1/2$ and $2s+1\ge3$. At $i=\lfloor x\rfloor$,
+sum \eqref{eq:kernel} over $j\le i$ and $j>i$ separately.
+The two geometric sums give $\sum_j K_j(x)\le5$.
+Also $1+\log(1+r)\le i+3$. For $j\le i$ the ratio
+$(i+3)/(j+1)$ is at most $3+i-j$ and for $j>i$ it is at most $2$.
+Consequently
+\[
+ (1+\log(1+r))\sum_j K_j(x)/(j+1)
+ \le\sum_{l\ge0}(3+l)2^{-3l}+2\sum_{l\ge0}2^{-l/2}<16 .
+\]
+Sum the lower bound $z_j\ge c$ from the entry index through
+$\lfloor\log_2(K/(\nu(T-t)))/\beta\rfloor$, first with unit weight
+and then with weight $1/(j+1)$. For late times the number of terms
+is at least $\log(1/(T-t))/(2\log2)$ and the harmonic sum is at
+least $\tfrac12\log\log(1/(T-t))$. The two upper bounds above give
+even the constants $10$ and $32$ in place of $64$ and $37$.
+\end{proof}
+
+The logarithmic weakening changes the space of admissible traces.
+For instance the real series with coefficients
+$2^{-si}/\sqrt{i+1}$ at each of $(\pm2^i,0)$ and zero elsewhere
+has finite weakened squared norm and infinite critical squared norm.
+Conversely, the coefficients $2^{-si}$ at the same pairs have
+finite mass and give a uniform lower bound on $z_i$. Thus a
+bounded critical $\ell^\infty$ shell norm is compatible with the
+spectral obstruction. These are tests of the inequalities alone.
+
+\subsection{How many cutoffs can one shell account for?}
+
+A refinement counts only the shells above a fixed positive threshold.
+Take $\gamma=4-\beta$, let $c$ be the corresponding constant in
+Theorem~\ref{thm:floor}, and set
+\[
+ \eta=\frac{c}{16}(1-2^{-\beta/2}),\qquad
+ L(x)=\begin{cases}
+ 0,&0\le x<\eta,\\
+ 1+2\log(x/\eta)/\log(2^{\beta/2}),&x\ge\eta .
+ \end{cases}
+\]
+\begin{prop}\label{prop:cover}
+Suppose $T<\infty$. There is an integer $j_0$ such that for
+$t\in[T/2,T]$, $J\in\N$ and any finite set $S$ of integers
+$j\ge j_0$ satisfying $5j\le J$ and
+$\nu 2^{\beta j}(T-t)\le K$, one has
+\[
+ \sum_{i<J} b_i L(d_i(a(t))^2)\ge\sum_{j\in S} b_{5j}
+\]
+for every nonnegative nonincreasing $(b_i)$. If
+$\sup_i d_i(a(T))<\infty$, then the indices where
+$d_i(a(T))^2\ge\eta$ have bounded gaps.
+\end{prop}
+
+\begin{proof}
+The contribution from $r\ge2^{5j}$ to $z_j$ is bounded by
+$2^{-2\beta j}\M(a(0))$, hence by $c/2$ after increasing $j_0$.
+From \eqref{eq:kernel}, the other part is at most
+$2\sum_{i<5j}2^{-\beta |i-j|}d_i^2$. Some $i<5j$ must satisfy
+\[
+    2^{-\beta |i-j|/2}d_i^2\ge\eta .
+\]
+Otherwise this last sum, including its factor two, is at most
+$4\eta/(1-2^{-\beta/2})=c/4$, a contradiction.
+Choose one such $i$ for every $j\in S$. We have $b_{5j}\le b_i$
+and each $i$ can be chosen at most $L(d_i^2)$ times by solving
+the displayed inequality for $|i-j|$. This proves the weighted
+estimate. For a bounded sequence $(d_i)$ the same distance is
+uniformly bounded at every sufficiently large terminal index $j$.
+\end{proof}
+
+Thus even the weight $L(d_i^2)$, which grows only logarithmically
+for large critical energies, must accumulate at least linearly
+in the length of a terminal prefix. This is stronger than counting
+with a fixed positive power of $d_i$.
+
+
+\subsection{The plane}
+The analytic assertions \eqref{eq:main}, \eqref{eq:qrate} and
+\eqref{eq:weighted} also hold on $\R^2$ for initially Schwartz
+solutions, with constants adjusted for the Fourier convention.
+Use the unitary transform, replace the sums by integrals, and
+restrict the definition of $d_i$ to $i\ge0$. The conclusion concerns
+the maximal solution smooth in every $H^m$ on compact time intervals.
+Here are the details that change. Frequency zero has measure zero,
+and the velocity multiplier is bounded away from this null set.
+In \eqref{eq:gradient} the squared lattice factor becomes
+$2\pi N^{4-\gamma}/(4-\gamma)$. The low-frequency part of $z_j$
+below one is at most $2^{-e j}\M(a(0))$, which may be absorbed
+by increasing the entry index. For $M=1$ the bound $U_1\le\M$ is
+unchanged. The triad identities follow by changes of variables
+with Jacobian of absolute value one. Only the mass identity is
+needed globally at low frequencies.
+
+For clarity, the local $H^m$ argument on the plane uses Fourier
+projections to balls. On each ball the projected vector field is
+locally Lipschitz on $L^2$ by Cauchy--Schwarz, and preserves the
+mass inequality. The uniform estimates above apply with
+$\M+E_3$ in the bound on $g_\infty$. To see strong convergence,
+write the projected solutions as solutions of the full equation
+with the discarded nonlinear tail as forcing. Uniform bounds in
+all $H^m$ give an $O(n^{-1})$ error in $L^2$ for cutoff $n$,
+by the product rule and Sobolev embedding. The difference estimate
+from Section~\ref{sec:eq} gives a Cauchy sequence in $C_tL^2$.
+Interpolation supplies convergence in each fixed $H^m$, hence the
+same local and continuation conclusions.
+
+Finally a decaying frequency multiplier need not be compact on
+$L^2(\R^2)$. Instead, $|B(\xi)|\le C|\xi|\M(0)$ shows that on every
+fixed frequency ball the Fourier path is Lipschitz in $L^2$.
+The limits on successive balls agree and have total squared norm at
+most $\M(0)$. This proves weak convergence and allows passage in
+$U_N$ by its uniform tail bound. This plane extension is analytic.
+The formal development uses the torus.

@@ -1,0 +1,273 @@
+% Copyright (c) 2026 Jianuo Xu. CC BY 4.0.
+\section{A test using signed transfers}\label{sec:directed}
+
+Section~\ref{sec:transfer} used absolute values after permutation.
+Here we keep the signs, even between different triads.
+For the three modal coupling coefficients see
+Tran, Dritschel and Scott~\cite[(17)]{TDS} with their parameter
+equal to one. We use the orientation of \eqref{eq:ode} throughout.
+The rate below allocates the change in a weighted quadratic form
+to its two larger frequencies. It need not equal the rate of change
+of either individual Fourier modulus.
+
+Write $W(x)=(1+x)^6$, $e_k=W(|k|)|a_k|^2$ and $E=E[W]$.
+For $p+q+l=0$ put $x=|p|$, $y=|q|$, $z=|l|$ and
+$d=(p\wedge q)\Re(a_p a_q a_l)$. Set
+\[
+ D(x,y,z)=W(z)(x^{-1}-y^{-1})+W(x)(y^{-1}-z^{-1})
+                     +W(y)(z^{-1}-x^{-1}).
+\]
+Define $J_{pq}=D(x,y,z)d/(e_q+e_l)$ if $0<x<\min(y,z)$
+and $e_q+e_l>0$. In all other cases set $J_{pq}=0$.
+In particular we never evaluate $D$ at a zero length. Put
+\[
+ R_q(N,t)=\sum_{|p|>N} J_{pq}(a(t)),\qquad M=\norm{\theta_0}_2^2,
+ \qquad K(N)=24N_+(2N_++1)\sqrt M,
+\]
+where $N_+=\max(N,0)$. The rows will be absolutely convergent.
+
+\begin{thm}\label{thm:net}
+Let $0<\beta\le1$. Suppose a solution is smooth through every
+time strictly below $T\in(0,\infty)$. Then $T$ is its first loss
+of smoothness if and only if the following assertion holds.
+For every $s<T$, $c<1$ and $B\in\R$, there is a single
+$t\in(\max(0,s),T)$ such that for \emph{every} $N\in\R$ and
+$L\ge0$ satisfying
+\begin{equation}\label{eq:net-budget}
+ K(N)+L\le B+c/(T-t)
+\end{equation}
+there is a mode $q$ with
+\begin{equation}\label{eq:net}
+ |q|>N,\qquad R_q(N,t)>\nu |q|^\beta+L.
+\end{equation}
+In particular a first loss forces \eqref{eq:net} arbitrarily late with
+\[
+ N=\big[288(1+\sqrt M)(T-t)\big]^{-1/2},\qquad
+ L=1/[4(T-t)] .
+\]
+\end{thm}
+
+\begin{proof}
+First, $J_{pq}=J_{pl}$ and
+\begin{equation}\label{eq:net-work}
+ F[W]=\sum_q e_q R_q(0,t),\qquad
+ |J_{pq}|\le24x|a_p| .
+\end{equation}
+Indeed, the six permutations in \eqref{eq:ode} give
+$D(x,y,z)d$, which is invariant under permutation. Ties give
+zero. Restricting to the uniquely shortest $p$ counts two of the
+six orders, so $\sum_{p,q}(e_q+e_l)J_{pq}=2F[W]$.
+Exchange $q$ and $l$ to get the identity. If $e_q+e_l=0$, both
+amplitudes vanish and the original summand is zero as well.
+
+For the bound suppose $0<x<y\le z$. Direct multiplication gives
+\[
+ xyzD=z(y-x)(W(z)-W(y))-x(z-y)(W(y)-W(x)).
+\]
+By convexity of $W$ this lies between zero and
+$6z(y-x)(z-y)(1+z)^5$. Use $z\le2y$ and the quadratic inequality
+\[
+ z(1+z)^5 |a_q||a_l|
+ \le8(1+y)^3(1+z)^3|a_q||a_l|\le4(e_q+e_l).
+\]
+Thus, whenever $a_qa_l\ne0$,
+\begin{equation}\label{eq:net-window}
+ (J_{pq})_+\le
+ 24\,\frac{y-x}{y}\frac{[(z-y)d]_+}{xz|a_q||a_l|}.
+\end{equation}
+The same estimate holds for $-J_{pq}$ with $-d$.
+Since $z-y\le x$ and $|p\wedge q|\le xy$, this proves
+\eqref{eq:net-work}, including summability against either
+recipient energy. A positive row requires a noncollinear triad
+of three distinct lengths with $(z-y)d>0$.
+
+The omitted low terms cost at most $K(N)$ in any row, by
+Cauchy--Schwarz, the count of at most $(2N_++1)^2$ lattice
+points in the disk and the mass balance. Therefore, at any time
+when \eqref{eq:net} fails for a given pair $N,L$,
+\begin{equation}\label{eq:net-gron}
+ \frac{E'}{2}=\sum_q e_q\big(R_q(0,t)-\nu|q|^\beta\big)
+                  \le (K(N)+L) E .
+\end{equation}
+Here $R_q(N,t)=0$ if $|q|\le N$.
+
+At a first loss the local estimate of Section~\ref{sec:eq} gives
+$E(t)^{1/2}\ge c_0/(T-t)$ for some $c_0>0$.
+If $E'/2\le (B+c/(T-t))E$ on a terminal interval, integration
+gives $E^{1/2}=O((T-t)^{-c})$, a contradiction. At a time of
+strict reverse inequality, \eqref{eq:net-gron} proves the simultaneous
+claim. For $B=0$, $c=1/2$ and the displayed choice of $N,L$,
+one has $N\ge1$ sufficiently late and $K(N)\le72N^2\sqrt M\le L$.
+Conversely, smooth extension gives a uniform bound for
+$24\sum_p |p||a_p|$ through $T$. By uniqueness the extended
+path agrees at all earlier times. Taking $c=0$, $N=0$ and $L=B$
+larger than that bound contradicts \eqref{eq:net}.
+\end{proof}
+
+The same calculation gives an integral test. On any terminal
+interval, suppose that at each time there is a cutoff $N$ and an
+excess $L\ge0$ for which \eqref{eq:net} fails and
+$K(N)+L\le B+H'(t)$, where $H$ is differentiable.
+Then a first loss forces $H(t)\ge-\log(T-t)-C$ sufficiently late.
+Indeed, $\log E-2Bt-2H$ is nonincreasing. The argument needs no
+differentiability of a modal phase at a zero.
+
+\subsection{Selecting a cutoff within a prescribed band}
+
+The preceding proof selects a time before choosing the cutoff.
+By allowing some freedom within a factor of two in the cutoff we
+can reach the reciprocal transport scale. Let $P_j$ be a smooth
+homogeneous dyadic partition on the nonzero frequencies, at
+lengths $j=1,2,4,\ldots$, with supports in $[j/2,2j]$. The lowest
+piece is chosen smooth and zero near the origin. Suppose
+\begin{equation}\label{eq:net-A}
+  \sup_{0\le t<T}\sup_j j^\alpha\norm{P_j\theta(t)}_\infty\le A,
+  \qquad 0\le\alpha<1,\qquad A>0.
+\end{equation}
+Here $\alpha$ measures the regularity of the scalar.
+The choice $\alpha=0$ is unconditional by the maximum principle
+and the uniform kernel bound for $P_j$.
+
+\begin{thm}\label{thm:transport-rate}
+If $T$ is a first loss under \eqref{eq:net-A}, let
+$0<c<\mu=(2-\alpha)/(1-\alpha)$. There is a constant
+$\delta>0$ depending only on $c,\alpha$ and the partition
+such that at arbitrarily late times $t<T$, for every
+\[
+ 1\le n\le \left(\frac{\delta}{A(T-t)}\right)^{1/(1-\alpha)}
+\]
+some $N\in[n,2n]$ and some $q$ satisfy \eqref{eq:net} with
+$L=c/(T-t)$. In particular the smallest frequency in a positive
+contribution can be forced above a constant times $(T-t)^{-1}$
+without any regularity hypothesis beyond smoothness before $T$.
+\end{thm}
+
+We need cancellation in an average over the cutoff interval.
+Fix a smooth nondecreasing $m$ with $m=0$ below one and $m=1$
+above two. At a fixed smooth time put
+\[
+ F_n=\int_1^2\sum_q e_q R_q(un,t)\,m'(u)\dd u .
+\]
+By \eqref{eq:net-work} and symmetry, $F[W]-F_n$ is given by the
+full sixfold average, with multiplier
+\begin{equation}\label{eq:min-mult}
+ (p\wedge q)D(x,y,z)\big[1-m(\min(x,y,z)/n)\big]
+\end{equation}
+against $\Re(a_pa_qa_l)$. In particular
+\begin{equation}\label{eq:net-low}
+ |F[W]-F_n|\le C_\alpha A n^{1-\alpha} E .
+\end{equation}
+
+\begin{proof}[Proof of \eqref{eq:net-low}]
+Localize all three inputs at dyadic frequencies. Write $j$ for the
+smallest dyadic label and $k$ for the largest. The remaining label
+is comparable to $k$ by the triangle inequality and $j\le4n$ for
+a nonzero multiplier. We show that for each such triple the
+absolute value of its contribution is bounded by
+\begin{equation}\label{eq:net-local}
+ C j k^6 \norm{P_j\theta}_\infty
+      \norm{P_k\theta}_2\norm{P_{k'}\theta}_2,\qquad k'\simeq k.
+\end{equation}
+By permutation take the first input at $j$ and the second at $k$.
+Insert slightly enlarged smooth annular cutoffs equal to one
+on the three supports. In the variables $\xi=p/j,\eta=q/k$
+it suffices that the symbol divided by $jk^6$ have an inverse
+Fourier transform bounded in $L^1(\R^4)$ uniformly. Indeed its
+Fourier representation yields the integral of products of
+translations of the first two inputs and the third input,
+to which H\"older's inequality applies on the torus.
+
+If $j\ll k$, then $x$ is the unique smallest radius. All derivatives
+of the normalized symbol are uniformly bounded. To see this put
+$\lambda=j/k$ and write
+\[
+ D=(W(z)-W(y))/x+(W(x)-W(z))/y+(W(y)-W(x))/z .
+\]
+After division by $k^6$, the first difference in parentheses is
+$\lambda$ times a uniformly smooth function. This follows by
+integrating the first derivative of $(k^{-1}+|\cdot|)^6$
+between $\eta$ and $\eta+\lambda\xi$, away from zero.
+The wedge contributes $jk$. The cutoff is smooth in $\xi$,
+with $j/n\le4$. The desired kernel bound follows by integration
+by parts.
+
+For comparable labels there are finitely many ratios $j/k,k'/k$.
+The normalized symbol is compactly supported and uniformly smooth
+on each piece cut out by the three pairwise equalities of lengths.
+Although the minimum has corners, $D$ vanishes on each of the
+interfaces. The symbol and its first derivatives therefore agree
+there. Its weak second derivatives are bounded and piecewise
+Lipschitz. To see the resulting gain in Sobolev order, note that
+each equality is a smooth hypersurface on the enlarged annuli.
+For instance the squared lengths $|\eta|^2$ and
+$|\eta+\lambda\xi|^2$ have difference with nonzero $\xi$-gradient
+there. The other two checks use the $\eta$-gradient or the
+$\xi$-gradient in the same way. The union of the $h$-neighborhoods
+has volume $O(h)$. Translating a second derivative by a vector of
+length $h\le1$ thus costs $O(h^{1/2})$ in $L^2$. The fractional
+difference formula gives a uniform $H^{2+\eps}(\R^4)$ bound for
+$0<\eps<1/2$. By Cauchy--Schwarz this yields the required
+$L^1$ bound on the inverse transform, since $2+\eps>4/2$.
+This proves \eqref{eq:net-local}. Sum over the comparable large
+labels by Cauchy--Schwarz and finite overlap, then use
+$\sum_{j\le4n} j^{1-\alpha}\le C_\alpha n^{1-\alpha}$
+over dyadic $j$ to get \eqref{eq:net-low}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:transport-rate}]
+By \eqref{eq:net-work} and Cauchy--Schwarz,
+\[
+ |F_n|\le 24 E\sum_{|p|>n}|p||a_p|\le C n^{-1} E^{3/2},
+\]
+since $\sum_{|p|>n}|p|^{-4}\lesssim n^{-2}$. Let $Y=\sqrt E$.
+At a first loss $Y\to\infty$, so we may put
+$n=(Y/A)^{1/(2-\alpha)}\ge1$ sufficiently late. Dropping
+dissipation and using \eqref{eq:net-low} gives
+\[
+ Y'\le C_\alpha A^{1-1/\mu}Y^{1+1/\mu}.
+\]
+Integrating the inequality for $Y^{-1/\mu}$ up to $T$ yields
+$Y(t)\ge c_\alpha A^{1-\mu}(T-t)^{-\mu}$.
+Fix $c<c'<\mu$. As in Theorem~\ref{thm:net}, there are
+arbitrarily late times when $E'/2>c'E/(T-t)$.
+At any such time, for every $n$ in the stated range,
+\[
+ F_n-\nu\sum_q |q|^\beta e_q> c E/(T-t)
+\]
+if $C_\alpha\delta<c'-c$. Averaging first over $u$ and then
+over $q$ with weights $e_q/E$ gives \eqref{eq:net} for some
+$N=un$ and $q$. A contributing row necessarily has $|q|>N$.
+\end{proof}
+
+The cutoff may depend on $n$. The argument estimates an average
+of signed transfers before selecting that cutoff. No uniform
+$L^\infty$ bound for sharp disk projections is used.
+
+\subsection{Large excess on a global trajectory}
+
+\begin{prop}\label{prop:net-example}
+For any $\nu>0$, $0<\beta\le1$ and $L>0$ there is a global
+smooth solution for which $R_{(0,2)}(0,t)>\nu 2^\beta+L$ for
+all sufficiently small positive times.
+\end{prop}
+\begin{proof}
+We take a scalar multiple of the inviscid initial polynomial
+of Kiselev and Nazarov~\cite[Section~2, after (3)]{KN}.
+Set $p=(1,0)$, $q=(0,2)$, $l=-p-q$ and take coefficients $a_{\pm p}=b$,
+$a_{\pm q}=a_{\pm l}=\eta$, zero elsewhere. For $\eta\ne0$,
+only $p$ contributes to $R_q(0,0)$. Direct substitution gives
+\[
+ R_q(0,0)=\frac{522\sqrt5-818}{1305+256\sqrt5}\,b .
+\]
+Choose $b>0$ large enough for the desired strict inequality.
+For any such $b$, Theorem~\ref{thm:global} gives global existence
+for all sufficiently small $\eta>0$. Indeed, take $B$ small, then
+a fixed large parameter in \eqref{eq:small} covering $|\eta|\le1$.
+The initial excess and all the capped quantities $\Y_N$ are
+$O(\eta^2)$ uniformly in $N$.
+Finally the row contains only finitely many possible inputs
+$|p'|<|q|$. All denominators at active lengths stay positive near
+time zero because $a_q(0)\ne0$. This proves persistence on a
+positive interval. At $\eta=0$ the row vanishes, so for $b\ne0$
+it is discontinuous as a function of the datum there.
+\end{proof}

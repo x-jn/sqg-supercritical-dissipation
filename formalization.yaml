@@ -1,0 +1,168 @@
+version: "v0.4"
+project:
+  name: Terminal spectra and large global solutions for supercritical dissipative SQG
+  description: >-
+    For the real, mean-zero, unforced surface quasi-geostrophic equation on
+    the square torus with positive dissipation of fixed order between zero and
+    one, a finite first loss of smoothness forces lower spectral bounds at
+    every sufficiently large dyadic cutoff. The bounds hold up to and on the
+    limiting Fourier trace. They imply divergence of critical weighted
+    shell sums. A separate global criterion admits arbitrarily large lowest
+    modes and arbitrarily large critical Sobolev tails. Further results include
+    global solutions with short vertical period, signed transfer tests, and
+    weighted stability about a unit shear. Neither finite-time singularity
+    formation nor global regularity for unrestricted smooth data is asserted.
+  authors: ["Jianuo Xu"]
+  responsible_maintainers: ["Jianuo Xu"]
+  license: CC-BY-4.0
+sources:
+  - title: Terminal spectra and large global solutions for supercritical dissipative SQG
+    authors: ["Jianuo Xu"]
+    type: original-proof
+    id: https://hexagonmath.org/2612.08256
+    relationship: formalizes
+    location: "Sections 1–16, as specified in Section 16 and THEOREMS.md"
+    license: CC-BY-4.0
+    note: >-
+      Original work developed together with the formalization. The physical
+      statements in the challenge concern the torus. The accompanying paper
+      distinguishes further analytic conclusions from the formal results.
+classification:
+  arxiv: [math.AP]
+  msc2020: ["35Q35", "35B44", "35B65", "76D03"]
+status:
+  scope: >-
+    Fifteen statements, covering existence and continuation, terminal lower
+    bounds, special global data, comparison, transfer and shear estimates.
+    Each statement uses the classical equation on physical space.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: PeriodicSQG.alternative
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: PeriodicSQG.stability
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: PeriodicSQG.largeData
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: PeriodicSQG.allPowers
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: PeriodicSQG.shells
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: PeriodicSQG.logarithmic
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: PeriodicSQG.adaptive
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: PeriodicSQG.oscillatory
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: PeriodicSQG.fastTransfer
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: PeriodicSQG.oddComparison
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: PeriodicSQG.directedTransfer
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: PeriodicSQG.transientTransfer
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: PeriodicSQG.shearStability
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: PeriodicSQG.shearWaves
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: PeriodicSQG.shearRise
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI GPT-6"]
+      framework: OpenAI Codex
+      tool_setup: >-
+        Codex and parallel agents developed the arguments and Lean sources,
+        searched the literature, wrote the paper and ran local tests with
+        Lean, Lake, Mathlib and Comparator.
+      prompting_notes: >-
+        The author set the mathematical problem, suggested possible approaches,
+        required a formal verification independent of informal assumptions and
+        selected this contribution for separate publication.
+  notes: >-
+    The mathematical exposition and the formalization are primarily
+    AI-generated. AI assistance included critical review and revisions.
+fidelity:
+  divergences: >-
+    Theorem 1.1 is formalized at the specified observation powers.
+    The unrestricted observation-power family, the more general Gevrey
+    result, and sustained Sobolev amplification are analytic extensions.
+    THEOREMS.md records the exact distinctions for each comparison.
+review:
+  status: agent-reviewed
+  reviewers: ["OpenAI Codex agents"]
+  notes: >-
+    Agents checked the statements, hypotheses, proof dependencies and
+    locally compiled declarations. No human proof verification is claimed.
+    See VERIFICATION.md for the scope of the mechanical checks.
+alignment:
+  namespace: PeriodicSQG
+  statements: "See THEOREMS.md for the table of all fifteen results."
+acknowledgements: >-
+  Lean and Mathlib provide the foundations. The comparison with the inviscid
+  work of Luis Silvestre and Jianuo Xu uses no imports from those developments.
+  The initial frequency patterns from Kiselev and Nazarov, and from Misiołek
+  and Yoneda, are credited in Sections 1, 14 and 15.

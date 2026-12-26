@@ -1,0 +1,73 @@
+% Copyright (c) 2026 Jianuo Xu. CC BY 4.0.
+\section{Comparison on a periodic half strip}\label{sec:odd}
+
+The sign of a scalar transported with dissipation cannot in
+general be read off from its initial value on a particle.
+Odd symmetry gives a useful replacement on one half of a period.
+For comparison with antisymmetric supersolutions of fractional
+reaction--diffusion equations see Jarohs and Weth~\cite[Section 2]{JW}.
+Here reflection acts on the active velocity as well. We give the
+argument using the periodic resolvent.
+
+\begin{prop}\label{prop:odd}
+Let $0<\beta\le1$ and let $\theta$ be a smooth periodic solution
+on $[0,S]$. If its datum $\varphi$ is odd in $y=x_2$, then
+$\theta$ stays odd in $y$. Fix any $\sigma\in\R$ and any real
+differentiable function $B$ on $[0,S]$, with one-sided derivatives
+at the endpoints. Suppose
+\begin{align}
+ \sigma\varphi(x,y)&\le B(0)\sin y &&(0\le y\le\pi),\nonumber\\
+ -u_2(t,x,y)B(t)\cos y&\le (B'(t)+\nu B(t))\sin y
+                  &&(0< y<\pi,\quad 0\le t\le S).
+                                             \label{eq:oddtest}
+\end{align}
+Then $\sigma\theta(t,x,y)\le B(t)\sin y$ for $0\le y\le\pi$
+throughout $[0,S]$.
+\end{prop}
+
+\begin{proof}
+Let $D(x,y)=(x,-y)$. The velocity of $-\theta(t,Dz)$ is
+$D u(t,Dz)$ because $JD=-DJ$. Reflection commutes with
+$\Lambda^\beta$, so uniqueness gives oddness. In particular the
+scalar vanishes at $y=0,\pi$ and so does the normal velocity.
+
+For any smooth odd scalar $h$ with a positive maximum $M$ on
+the closed half strip, let $z$ be a point attaining it.
+Set $g_\lambda=(\lambda-\Delta)^{-1}h$ for $\lambda>0$.
+The function $g_\lambda$ is odd with zero boundary values.
+At a positive maximum of $g_\lambda$, the Laplacian is
+nonpositive, so $\lambda g_\lambda\le M$ everywhere on the
+half strip. Thus
+\[
+ \Lambda^\beta h(z)
+   =\frac{\sin(\pi\beta/2)}{\pi}
+           \int_0^\infty
+        \lambda^{\beta/2-1}(h(z)-\lambda g_\lambda(z))\dd\lambda
+   \ge0 .
+\]
+Indeed each Fourier mode contributes the integral of
+$\lambda^{\beta/2-1}|k|^2/(\lambda+|k|^2)$, which gives the
+multiplier after normalization. Absolute convergence follows
+from rapid decay.
+
+Put $h=\sigma\theta-B(t)\sin y$. Since $\Lambda^\beta\sin y=\sin y$,
+\eqref{eq:oddtest} gives
+$\partial_t h+u\cdot\nabla h+\nu\Lambda^\beta h\le0$
+on the interior of the half strip. A positive space-time maximum
+of $h-\epsilon t$ would occur at a positive time and an interior
+spatial point, where $\partial_t h\ge\epsilon$,
+$\nabla h=0$ and $\Lambda^\beta h\ge0$. This is impossible,
+also at $S$ by the left derivative. Send $\epsilon$ to zero.
+\end{proof}
+
+Taking $\sigma=-1$ and $B=0$ preserves nonnegativity on the
+half strip. Applying both signs with
+$B(t)=A\exp(K(t)-\nu t)$ gives
+\[
+ |\theta(t,x,y)|\le A e^{K(t)-\nu t}\sin y
+\]
+whenever $A\ge0$, $K(0)=0$, $|\varphi|\le A\sin y$ on this
+half strip and $-u_2\cos y\le K'(t)\sin y$ in its interior.
+This is a bound in terms of a specified component of the actual
+velocity. The estimate gives no a priori control of $K$ up to
+a putative singular time.
